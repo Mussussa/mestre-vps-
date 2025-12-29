@@ -15,7 +15,7 @@ const geral = require("./routes/geral");
 
 const app = express();
 
-// CORREÇÃO 1: Trust Proxy para o Render processar Cookies/CSRF corretamente
+// 1. Essencial para CSRF em produção (Render)
 app.set('trust proxy', 1);
 
 app.use(
@@ -45,9 +45,11 @@ const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY
 
 app.use(express.urlencoded({ extended: true })); 
 app.use(express.json()); 
-app.use(express.static(path.join(__dirname, "..", "public"))); 
 
-// CORREÇÃO 2: Ajuste de caminhos (Subindo um nível para achar as views na raiz)
+// --- CORREÇÃO DE CAMINHOS BASEADO NO SEU TREE ---
+// Como o app.js está em /src, e public/views estão em /src, usamos apenas __dirname
+app.use(express.static(path.join(__dirname, "public"))); 
+
 app.engine('hbs', exphbs.engine({
     defaultLayout: 'main',
     runtimeOptions: {
@@ -60,11 +62,12 @@ app.engine('hbs', exphbs.engine({
         }
     },
     extname: '.hbs',
-    layoutsDir: path.join(__dirname, '..', 'views', 'layouts'),
-    partialsDir: path.join(__dirname, '..', 'views', 'partials')
+    layoutsDir: path.join(__dirname, 'views', 'layouts'),
+    partialsDir: path.join(__dirname, 'views', 'partials')
 }));
 app.set('view engine', 'hbs');
-app.set('views', path.join(__dirname, '..', 'views'));
+app.set('views', path.join(__dirname, 'views'));
+// ----------------------------------------------
 
 app.use(session({
     secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
@@ -73,7 +76,7 @@ app.use(session({
     cookie: {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production', 
-        sameSite: 'lax', // Lax é necessário para o token CSRF não se perder no Render
+        sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24 
     }
 }));
@@ -102,6 +105,6 @@ app.get('/', (req, res) => {
 });
 
 const PORT = process.env.PORT || 10000;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Servidor rodando na porta ${PORT}`);
 });
