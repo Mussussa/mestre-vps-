@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🧪 Mestres da Resolução - Backend 🇲🇿
 
 Plataforma de ensino focada na resolução de exames de admissão e química para estudantes de Moçambique.
@@ -25,3 +26,7 @@ Plataforma de ensino focada na resolução de exames de admissão e química par
 ## 📡 API Endpoints (v1)
 - `GET /api/aulas` - Lista todas as aulas
 - `GET /api/aulas/:id` - Detalhes da aula
+=======
+# mestreresolucoes
+site de um canal do youtube
+>>>>>>> 100c476e98fffc8ab3e121e3fc8f27a1f78c5b70
