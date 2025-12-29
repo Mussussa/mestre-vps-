@@ -8,6 +8,7 @@ const flash = require('connect-flash');
 const passport = require('passport');
 const helmet = require("helmet");
 const csrf = require('csurf');
+const cookieParser = require('cookie-parser'); // ADICIONADO: Essencial para CSRF estável
 const { createClient } = require('@supabase/supabase-js');
 
 // Configurações de Autenticação
@@ -17,9 +18,11 @@ require('./config/passport')(passport);
 const geral = require("./routes/geral");
 
 const app = express();
-app.set('trust proxy', 1);
+
+// --- 0. CONFIGURAÇÃO DE PROXY (CRÍTICO PARA RENDER/HEROKU) ---
+app.set('trust proxy', 1); 
+
 // --- 1. SEGURANÇA (HELMET) ---
-// Configurado para permitir YouTube e Supabase sem erros de CSP
 app.use(
     helmet({
         contentSecurityPolicy: {
@@ -28,34 +31,60 @@ app.use(
                 "script-src": ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://www.youtube.com"],
                 "frame-src": ["'self'", "https://www.youtube.com", "https://youtube.com"],
                 "connect-src": ["'self'", "https://*.supabase.co", "https://www.youtube.com"],
-                "img-src": ["'self'", "data:", "https://*.supabase.co", "https://i.ytimg.com", "https://s.ytimg.com"],
-                "style-src": ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
-                "font-src": ["'self'", "https://cdn.jsdelivr.net", "data:"],
+                "img-src": ["'self'", "data:", "https://*.supabase.co", "https://i.ytimg.com", "https://s.ytimg.com", "https://flagcdn.com"], // Adicionado flagcdn
+                "style-src": ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://fonts.googleapis.com"],
+                "font-src": ["'self'", "https://cdn.jsdelivr.net", "https://fonts.gstatic.com", "data:"],
             },
         },
         crossOriginEmbedderPolicy: false,
-        referrerPolicy: { policy: "no-referrer-when-downgrade" }
     })
 );
 
-// --- 2. CONEXÃO AO BANCO DE DATOS ---
+// --- 2. BANCO DE DATOS ---
 const MONGO_URI = process.env.MONGO_URI;
 mongoose.connect(MONGO_URI)
     .then(() => console.log('✅ Conectado ao MongoDB Atlas'))
     .catch(err => console.error('❌ Erro ao conectar ao banco:', err));
 
-// --- 3. SUPABASE (CLIENTE ÚNICO) ---
-const supabase = createClient(
-    process.env.SUPABASE_URL, 
-    process.env.SUPABASE_KEY
-);
-
-// --- 4. MIDDLEWARES DE PARSER ---
+// --- 3. MIDDLEWARES DE PARSER (Antes do CSRF) ---
 app.use(express.urlencoded({ extended: true })); 
 app.use(express.json()); 
+app.use(cookieParser()); // ADICIONADO: Ajuda o CSRF a persistir o token
 app.use(express.static(path.join(__dirname, "public"))); 
 
-// --- 5. TEMPLATE ENGINE (HANDLEBARS) ---
+// --- 4. SESSÃO (Configuração de Produção) ---
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
+    resave: false,
+    saveUninitialized: false,
+    name: 'mestre.sid', // Nome personalizado para o cookie
+    cookie: {
+        httpOnly: true,
+        secure: true, // Render usa HTTPS, deve ser true
+        sameSite: 'lax', // Necessário para CSRF funcionar entre redirecionamentos
+        maxAge: 1000 * 60 * 60 * 24 
+    }
+}));
+
+// --- 5. PASSPORT E FLASH ---
+app.use(passport.initialize());
+app.use(passport.session());
+app.use(flash());
+
+// --- 6. SEGURANÇA CSRF (A ordem aqui é vital) ---
+app.use(csrf()); 
+
+// --- 7. VARIÁVEIS GLOBAIS ---
+app.use((req, res, next) => {
+    res.locals.msg_sucesso = req.flash('success_msg');
+    res.locals.msg_erro = req.flash('error_msg');
+    res.locals.error = req.flash('error'); 
+    res.locals.user = req.user || null;
+    res.locals._csrf = req.csrfToken(); 
+    next();
+});
+
+// --- 8. TEMPLATE ENGINE ---
 app.engine('hbs', exphbs.engine({
     defaultLayout: 'main',
     runtimeOptions: {
@@ -63,58 +92,26 @@ app.engine('hbs', exphbs.engine({
         allowProtoMethodsByDefault: true,
     },
     helpers: {
-        ifEquals: function (arg1, arg2, options) {
-            return (arg1 == arg2) ? options.fn(this) : options.inverse(this);
-        }
+        ifEquals: (arg1, arg2, options) => (arg1 == arg2) ? options.fn(this) : options.inverse(this)
     },
-    extname: '.hbs',
-    layoutsDir: path.join(__dirname, 'views/layouts'),
-    partialsDir: path.join(__dirname, 'views/partials')
+    extname: '.hbs'
 }));
 app.set('view engine', 'hbs');
-app.set('views', path.join(__dirname, 'views'));
-
-// --- 6. SESSÃO E MENSAGENS FLASH ---
-app.use(session({
-    secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
-    resave: false,
-    saveUninitialized: true,
-    cookie: {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production', 
-        maxAge: 1000 * 60 * 60 * 24 // 24h
-    }
-}));
-
-app.use(passport.initialize());
-app.use(passport.session());
-app.use(flash());
-
-// --- 7. SEGURANÇA CSRF ---
-// Importante: Deve vir depois da sessão
-app.use(csrf());
-
-// --- 8. VARIÁVEIS GLOBAIS (LOCALS) ---
-app.use((req, res, next) => {
-    res.locals.msg_sucesso = req.flash('success_msg');
-    res.locals.msg_erro = req.flash('error_msg');
-    res.locals.error = req.flash('error'); 
-    res.locals.user = req.user || null;
-    res.locals._csrf = req.csrfToken(); // Token para os formulários
-    next();
-});
 
 // --- 9. ROTAS ---
 app.use('/geral', geral);
-
 app.get('/', (req, res) => {
-    res.render('home', { 
-        title: 'Home | Mestre das Resoluções'
-    });
+    res.render('home', { title: 'Home | Mestre das Resoluções' });
 });
 
-// --- 10. INICIALIZAÇÃO ---
-const PORT = process.env.PORT || 8082;
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor rodando na porta ${PORT}`);
+// Tratamento de erro CSRF (Para não mostrar a tela de erro técnica ao usuário)
+app.use((err, req, res, next) => {
+    if (err.code === 'EBADCSRFTOKEN') {
+        req.flash('error_msg', 'Sessão expirada ou formulário inválido. Tente novamente.');
+        return res.redirect('back');
+    }
+    next(err);
 });
+
+const PORT = process.env.PORT || 10000;
+app.listen(PORT, () => console.log(`🚀 Servidor rodando na porta ${PORT}`));
