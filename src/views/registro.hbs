@@ -104,25 +104,32 @@
                     </div>
 
                     <!-- CAMPO WHATSAPP -->
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
-                            <i class="bi bi-whatsapp me-2" style="color: #25D366;"></i>
-                            WhatsApp (Vodacom/Movitel)
-                        </label>
-                        <div class="input-group input-group-lg border rounded-3 overflow-hidden"
-                             style="border-color: #dee2e6 !important;">
-                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
-                                <img src="https://flagcdn.com/w20/mz.png" alt="Moçambique" style="width: 20px;">
-                                <span class="ms-1" style="color: var(--bg-dark-blue);">+258</span>
-                            </span>
-                            <input type="text" 
-                                   name="whatsapp" 
-                                   class="form-control border-0 ps-2" 
-                                   placeholder="84 123 4567 ou 82 987 6543" 
-                                   required
-                                   pattern="^(84|82|85|86|87)[0-9]{7}$"
-                                   style="background: transparent;">
-                        </div>
+<div class="mb-4">
+    <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+        <i class="bi bi-whatsapp me-2" style="color: #25D366;"></i>
+        WhatsApp (Vodacom/Movitel/Tmcel)
+    </label>
+    <div class="input-group input-group-lg border rounded-3 overflow-hidden"
+         style="border-color: #dee2e6 !important;">
+        <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+            <img src="https://flagcdn.com/w20/mz.png" alt="Moçambique" style="width: 20px;">
+            <span class="ms-1" style="color: var(--bg-dark-blue);">+258</span>
+        </span>
+        <input type="text" 
+               name="whatsapp" 
+               id="whatsappMZ"
+               class="form-control border-0 ps-2" 
+               placeholder="84 123 4567" 
+               required
+               pattern="^(82|83|84|85|86|87)[0-9]{7}$"
+               title="O número de Moçambique deve ter 9 dígitos e começar com 82, 83, 84, 85, 86 ou 87"
+               style="background: transparent;">
+    </div>
+    <div class="form-text" style="color: var(--icon-light-blue);">
+        <i class="bi bi-chat-dots me-1"></i>
+        Introduza os 9 dígitos do seu número celular.
+    </div>
+</div>
                         <div class="form-text" style="color: var(--icon-light-blue);">
                             <i class="bi bi-chat-dots me-1"></i>
                             Usaremos este número para libertar seu acesso Premium via WhatsApp
@@ -577,38 +584,55 @@
         }
         
         // VALIDAÇÃO DO WHATSAPP
-        const whatsappInput = document.querySelector('input[name="whatsapp"]');
+        document.addEventListener('DOMContentLoaded', function() {
+        const whatsappInput = document.getElementById('whatsappMZ');
+        
         if (whatsappInput) {
-            whatsappInput.addEventListener('input', function() {
-                // Remover espaços e caracteres não numéricos
-                let value = this.value.replace(/\D/g, '');
+            whatsappInput.addEventListener('input', function(e) {
+                // Remove tudo o que não é número
+                let value = e.target.value.replace(/\D/g, '');
                 
-                // Formatar visualmente
-                if (value.length > 2) {
-                    value = value.substring(0, 2) + ' ' + value.substring(2);
+                // Limita a 9 dígitos
+                if (value.length > 9) {
+                    value = value.substring(0, 9);
                 }
-                if (value.length > 6) {
-                    value = value.substring(0, 6) + ' ' + value.substring(6);
-                }
-                if (value.length > 10) {
-                    value = value.substring(0, 11);
+
+                // Aplica a máscara visual: 8X XXX XXXX
+                let formattedValue = '';
+                if (value.length > 0) {
+                    formattedValue = value.substring(0, 2);
+                    if (value.length > 2) {
+                        formattedValue += ' ' + value.substring(2, 5);
+                    }
+                    if (value.length > 5) {
+                        formattedValue += ' ' + value.substring(5, 9);
+                    }
                 }
                 
-                this.value = value;
-                
-                // Validar prefixo
+                // Só atualiza o valor visual se for diferente para não quebrar o cursor
+                // Para o envio do formulário, o pattern regex cuidará de validar o valor sem espaços se necessário, 
+                // ou você pode limpar os espaços no servidor.
+                e.target.value = formattedValue;
+
+                // Validação de cor em tempo real
                 const prefix = value.substring(0, 2);
-                const validPrefixes = ['84', '82', '85', '86', '87'];
+                const validPrefixes = ['82', '83', '84', '85', '86', '87'];
                 
-                if (prefix && !validPrefixes.includes(prefix)) {
-                    this.style.borderColor = '#dc3545';
-                    this.style.boxShadow = '0 0 0 0.25rem rgba(220, 53, 69, 0.25)';
+                if (value.length > 0 && !validPrefixes.includes(prefix)) {
+                    this.style.borderRight = '5px solid #dc3545';
+                } else if (value.length === 9) {
+                    this.style.borderRight = '5px solid #25D366';
                 } else {
-                    this.style.borderColor = '';
-                    this.style.boxShadow = '';
+                    this.style.borderRight = 'none';
                 }
             });
+
+            // Limpa espaços antes de enviar para o banco de dados
+            document.getElementById('registrationForm').addEventListener('submit', function() {
+                whatsappInput.value = whatsappInput.value.replace(/\s/g, '');
+            });
         }
+    });
         
         // VALIDAÇÃO DO FORMULÁRIO
         const form = document.getElementById('registrationForm');
