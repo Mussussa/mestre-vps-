@@ -17,7 +17,7 @@ require('./config/passport')(passport);
 const geral = require("./routes/geral");
 
 const app = express();
-
+app.set('trust proxy', 1);
 // --- 1. SEGURANÇA (HELMET) ---
 // Configurado para permitir YouTube e Supabase sem erros de CSP
 app.use(
