@@ -1,0 +1,153 @@
+<!-- HERO SECTION -->
+<div class="p-4 mb-4" style="background: var(--bg-dark-blue);">
+  <div class="container py-4 text-center">
+    <h1 class="fw-bold mb-3" style="color: var(--brand-yellow);">
+      MESTRES DA RESOLUÇÃO
+    </h1>
+    <p class="lead mb-3" style="color: var(--icon-light-blue);">
+      Resoluções de Exames de Admissão
+    </p>
+    
+    <!-- PREÇO -->
+    <div class="mb-3">
+      <span class="fw-bold" style="color: var(--brand-yellow); font-size: 1.8rem;">
+        200mt/mês
+      </span>
+    </div>
+    
+    <!-- DISCIPLINAS -->
+    <div class="mb-4">
+      <span class="badge rounded-pill px-3 py-2 mx-1" 
+            style="background: rgba(255,200,69,0.2); color: var(--brand-yellow);">
+        Química
+      </span> 
+      <span class="badge rounded-pill px-3 py-2 mx-1" 
+            style="background: rgba(124,165,184,0.2); color: var(--icon-light-blue);">
+        Biologia
+      </span>
+    </div>
+    
+    <!-- UNIVERSIDADES -->
+    <p class="mb-4" style="color: #bbdefb;">
+      UEM • UP • UniSave
+    </p>
+    
+    <!-- BOTÕES -->
+    <div class="d-grid gap-2 d-sm-flex justify-content-center">
+      {{#if user}}
+        <a href="/geral/aulaspremium" class="btn btn-lg px-4"
+           style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
+          Minhas Aulas
+        </a>
+      {{else}}
+        <a href="/geral/login" class="btn btn-lg px-4"
+           style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
+          Entrar
+        </a>
+        <a href="/geral/registrar" class="btn btn-lg px-4"
+           style="background: transparent; color: var(--brand-yellow); border: 2px solid var(--brand-yellow);">
+          Criar Conta
+        </a>
+      {{/if}}
+    </div>
+  </div>
+</div>
+
+<!-- BENEFÍCIOS -->
+<div class="container py-4">
+    <div class="row g-3 text-center">
+        <div class="col-md-4">
+            <div class="p-3">
+                <i class="bi bi-collection-play-fill fs-4 mb-2" style="color: var(--brand-yellow);"></i>
+                <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">+100 Aulas</h6>
+                <p class="text-muted small mb-0">Resoluções em vídeo</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="p-3">
+                <i class="bi bi-file-earmark-pdf-fill fs-4 mb-2" style="color: var(--icon-light-blue);"></i>
+                <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">PDFs Completos</h6>
+                <p class="text-muted small mb-0">Enunciados originais</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="p-3">
+                <i class="bi bi-whatsapp fs-4 mb-2" style="color: #25D366;"></i>
+                <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">Suporte</h6>
+                <p class="text-muted small mb-0">Via WhatsApp</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="p-4 mb-4" style="background: rgba(124, 165, 184, 0.05);">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="mb-2 fw-bold fs-4" style="color: var(--brand-yellow);">1</div>
+                    <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">Registe-se</h6>
+                    <p class="text-muted small mb-0">Crie sua conta</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="mb-2 fw-bold fs-4" style="color: var(--icon-light-blue);">2</div>
+                    <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">Ative</h6>
+                    <p class="text-muted small mb-0">200mt/mês</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="mb-2 fw-bold fs-4" style="color: var(--bg-dark-blue);">3</div>
+                    <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">Estude</h6>
+                    <p class="text-muted small mb-0">Acesso completo</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- WHATSAPP -->
+        <div class="text-center mt-3">
+            <a href="https://wa.me/258860752285" 
+               class="btn px-4"
+               style="background: #25D366; color: white;">
+                <i class="bi bi-whatsapp me-2"></i> Falar com o Mestre
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- AULAS GRÁTIS -->
+<div class="container py-4 text-center">
+    <a href="/geral/exames-gratis" 
+       class="btn px-4 py-2 rounded-pill shadow-sm"
+       style="background: rgba(255, 200, 69, 0.1); color: var(--brand-yellow); border: 1px solid var(--brand-yellow);">
+        <i class="bi bi-gift-fill me-2" style="color: #dc3545;"></i> 
+        Aulas Grátis
+    </a>
+</div>
+
+<!-- CSS -->
+<style>
+    :root {
+        --bg-dark-blue: #1c2a33;
+        --brand-yellow: #ffc845;
+        --icon-light-blue: #7ca5b8;
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+        .btn-lg {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+        }
+    }
+</style>

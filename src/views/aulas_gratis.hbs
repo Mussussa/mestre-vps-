@@ -1,0 +1,119 @@
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3" style="color: var(--bg-dark-blue);">
+            Aulas Gratuitas
+        </h2>
+        <p class="text-muted">
+            Assista às resoluções, apoie o canal com seu Like e baixe os exames em PDF.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-9">
+
+            {{#if aulas}}
+                {{#each aulas}}
+                <div class="card shadow border-0 rounded-3 mb-4">
+                    
+                    <div class="ratio ratio-16x9">
+                        <iframe src="{{this.videoUrl}}" 
+                                title="{{this.titulo}}" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen
+                                style="border: none;">
+                        </iframe>
+                    </div>
+                    
+                    <div class="card-body bg-white p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-7 mb-4 mb-md-0">
+                                <h4 class="fw-bold mb-2" style="color: var(--bg-dark-blue);">
+                                    {{this.titulo}}
+                                </h4>
+                                
+                                <span class="badge mb-3" style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
+                                    {{this.materia}}
+                                </span>
+                                
+                                <p class="text-muted mb-0">
+                                    {{this.descricao}}
+                                </p>
+                            </div>
+                            
+                            <div class="col-md-5 text-center">
+                                <div class="d-grid gap-2">
+                                    <a href="{{this.videoLinkOriginal}}" 
+                                       target="_blank" 
+                                       class="btn btn-outline-danger d-flex align-items-center justify-content-center gap-2 fw-bold">
+                                        <i class="bi bi-heart-fill"></i> Dar Like no YouTube
+                                    </a>
+
+                                  {{#if this.pdfUrl}}
+<a href="{{this.pdfUrl}}" 
+   target="_blank" 
+   download
+   class="btn w-100 py-2 fw-medium"
+   style="background: var(--bg-dark-blue); color: white;">
+    <i class="bi bi-file-earmark-pdf-fill me-2"></i> Baixar PDF
+</a>
+{{/if}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+                
+            {{else}}
+                <div class="text-center py-5">
+                    <i class="bi bi-flask display-1" style="color: var(--icon-light-blue);"></i>
+                    <h4 class="fw-bold mt-3 mb-3" style="color: var(--bg-dark-blue);">
+                        Nenhuma aula disponível
+                    </h4>
+                    <p class="text-muted mb-4">
+                        Volte em breve para novas resoluções.
+                    </p>
+                </div>
+            {{/if}}
+
+            <div class="text-center mt-5">
+                <div class="p-4 rounded-3" style="background: var(--bg-dark-blue);">
+                    <h5 class="fw-bold text-white mb-3">
+                        Quer o método completo?
+                    </h5>
+                    <p class="text-light mb-4">
+                        Acesso ilimitado a todas as resoluções da UEM e UP.
+                    </p>
+                    <a href="/geral/registrar" 
+                       class="btn px-5 fw-bold btn-lg"
+                       style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
+                        Quero Ser Premium
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --bg-dark-blue: #1c2a33;
+        --brand-yellow: #ffc845;
+        --icon-light-blue: #7ca5b8;
+    }
+    
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+</style>

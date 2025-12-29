@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mestre das Resoluções | Química & Biologia</title>
+    
+    <link rel="stylesheet" href="/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+/* Fundo da página com overlay para o texto não sumir */
+body {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                url('/img/background.jpeg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* Estilo para o Logotipo na Navbar */
+.navbar-brand img {
+    height: 50px; /* Ajuste conforme o tamanho da sua logo */
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.05);
+}
+.card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px); /* Deixa o fundo levemente embaçado */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+    </style>
+</head>
+<body>
+    
+    {{>_heading}}
+
+    <div class="container msg-container">
+        {{>_mensagens}}  {{!-- Alertas de Sucesso/Erro --}}
+    </div>
+
+    <div class="container my-4">
+        {{{body}}}
+    </div>
+
+    {{!-- {{>_footer}} --}}
+    <footer class="text-light pt-5 pb-3" style="background-color: var(--bg-dark-blue); border-top: 5px solid var(--brand-yellow);">
+    <div class="container text-center text-md-start">
+        <div class="row">
+            
+            <div class="col-md-4 col-lg-4 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold" style="color: var(--brand-yellow);">
+                    <i class="bi bi-mortarboard-fill me-2"></i>Mestres da Resolução
+                </h5>
+                <p class="small" style="line-height: 1.6; color: #adb5bd;">
+                    Esmagando a Química e tornando-a fácil como cortar manteiga! Especialistas em resoluções da 8ª à 12ª classe e preparação para Admissões Universitárias em Moçambique.
+                </p>
+                <div class="mt-4">
+                    <h6 class="text-uppercase fw-bold mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">Siga o Mestre:</h6>
+                    <a href="https://www.youtube.com/@MestresDaResolução" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-youtube icon-hover"></i></a>
+                    <a href="https://instagram.com/mestresdaresolucao" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-instagram icon-hover"></i></a>
+                    <a href="https://facebook.com/profile.php?id=61577792983961" target="_blank" class="text-light me-3 fs-4"><i class="bi bi-facebook icon-hover"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold" style="color: var(--brand-yellow); font-size: 1rem;">Navegação</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="/" class="footer-link">Início</a></li>
+                    <li class="mb-2"><a href="/geral/exames-gratis" class="footer-link">Aulas Gratuitas</a></li>
+                    <li class="mb-2"><a href="/geral/aulaspremium" class="footer-link">Planos Premium</a></li>
+                    <li class="mb-2"><a href="geral/termos" class="footer-link">Termos de Uso</a></li>
+                    <li class="mb-2"><a href="/geral/privacidade" class="footer-link">Política de Privacidade</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold" style="color: var(--brand-yellow); font-size: 1rem;">Suporte ao Aluno</h5>
+                <p class="small mb-2">
+                    <i class="bi bi-whatsapp me-2 text-success"></i> 
+                    <a href="https://wa.me/2588XXXXXXXXX" target="_blank" class="text-light text-decoration-none">+258 86 075 2285</a>
+                </p>
+                <p class="small mb-4">
+                    <i class="bi bi-envelope-at-fill me-2" style="color: var(--icon-light-blue);"></i> 
+                    suporte.mestres@gmail.com
+                </p>
+                
+                <h6 class="text-uppercase fw-bold mb-2" style="font-size: 0.75rem;">Pagamentos Aceites:</h6>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-light text-dark shadow-sm px-2 py-1">M-Pesa</span>
+                    <span class="badge bg-light text-dark shadow-sm px-2 py-1">e-Mola</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4" style="background-color: rgba(255,255,255,0.1);">
+
+        <div class="row align-items-center">
+            <div class="col-md-12 text-center">
+                <p class="small mb-0" style="color: #6c757d;">
+                    &copy; 2025 <strong>Mestres da Resolução</strong>. Desenvolvido para transformar o ensino em Moçambique. 🇲🇿
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    :root {
+        --bg-dark-blue: #1c2a33;
+        --brand-yellow: #ffc845;
+        --icon-light-blue: #7ca5b8;
+    }
+
+    .footer-link {
+        color: #adb5bd;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .footer-link:hover {
+        color: var(--brand-yellow);
+        padding-left: 5px;
+    }
+
+    .icon-hover:hover {
+        color: var(--brand-yellow);
+        filter: drop-shadow(0 0 5px var(--brand-yellow));
+    }
+
+    footer i {
+        vertical-align: middle;
+    }
+</style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="/js/bootstrap.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/filtro.js"></script>
+    
+</body>
+</html>

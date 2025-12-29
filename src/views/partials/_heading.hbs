@@ -1,0 +1,90 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-3" style="background-color: var(--bg-dark-blue);">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="/img/background.jpeg" alt="Mestres da Resolução" 
+                 class="me-2 rounded-circle" 
+                 style="width: 45px; height: 45px; object-fit: cover; border: 2px solid var(--brand-yellow);">
+            <span class="fw-bold tracking-wider" style="color: var(--brand-yellow); letter-spacing: 1px;">
+                MESTRES DA RESOLUÇÃO
+            </span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: var(--brand-yellow);">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link fw-medium px-3" href="/geral/aulaspremium">Aulas</a>
+                </li>
+
+                {{#if user}}
+                    {{#if user.isAdmin}}
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold px-3" href="/geral/admin">
+                                <i class="bi bi-shield-lock-fill me-1"></i> Painel Admin
+                            </a>
+                        </li>
+                    {{/if}}
+                    
+                    <li class="nav-item ms-lg-3">
+                        <span class="navbar-text text-white-50 me-3">
+                            <i class="bi bi-person-circle me-1"></i> {{user.nome}}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="/geral/logout">Sair</a>
+                    </li>
+                {{else}}
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="/geral/login">Entrar</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn fw-bold btn-sm rounded-pill px-4 shadow-sm" 
+                           href="/geral/registro" 
+                           style="background-color: var(--brand-yellow); color: var(--bg-dark-blue);">
+                            Criar Conta
+                        </a>
+                    </li>
+                {{/if}}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* Variáveis Globais (caso ainda não tenha no CSS principal) */
+    :root {
+        --bg-dark-blue: #1c2a33;
+        --brand-yellow: #ffc845;
+        --icon-light-blue: #7ca5b8;
+    }
+
+    .navbar-brand img {
+        transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+        transform: scale(1.1);
+    }
+
+    .nav-link {
+        transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+        color: var(--brand-yellow) !important;
+    }
+
+    /* Ajuste para mobile */
+    @media (max-width: 991px) {
+        .navbar-nav {
+            padding-top: 1rem;
+            text-align: center;
+        }
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+    }
+</style>

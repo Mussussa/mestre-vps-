@@ -1,0 +1,188 @@
+<script>
+function filterAulas(category, btn) {
+    // 1. Log de Debug no Navegador (Aperte F12 para ver)
+    console.log("Filtrando por:", category);
+
+    // 2. Atualizar aparência dos botões
+    document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.background = 'transparent';
+        b.style.color = ''; // Reseta para o padrão do CSS
+    });
+    btn.classList.add('active');
+    btn.style.background = 'var(--brand-yellow)';
+    btn.style.color = 'var(--bg-dark-blue)';
+
+    // 3. Filtrar os Cards
+    const cards = document.querySelectorAll('.aula-card');
+    
+    cards.forEach(card => {
+        // Trim remove espaços e toLowerCase ignora se é maiúsculo/minúsculo
+        const materiaNoCard = card.getAttribute('data-category').trim();
+        
+        console.log("Materia no Card:", materiaNoCard);
+
+        if (category === 'todos' || materiaNoCard === category) {
+            card.style.display = 'block';
+            card.style.opacity = '1';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+        // 1. Resetar botões
+        document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('active');
+            b.style.background = 'transparent';
+            if (b.innerText.includes('Química')) {
+                b.style.color = 'var(--brand-yellow)';
+                b.style.border = '2px solid var(--brand-yellow)';
+            } else if (b.innerText.includes('Biologia')) {
+                b.style.color = 'var(--icon-light-blue)';
+                b.style.border = '2px solid var(--icon-light-blue)';
+            } else {
+                b.style.color = 'var(--bg-dark-blue)';
+                b.style.border = '2px solid var(--brand-yellow)';
+            }
+        });
+
+        // 2. Ativar atual
+        btn.classList.add('active');
+        btn.style.background = 'var(--brand-yellow)';
+        btn.style.color = 'var(--bg-dark-blue)';
+
+        // 3. Filtrar Cards
+        const cards = document.querySelectorAll('.aula-card');
+        cards.forEach(card => {
+            const itemCat = card.getAttribute('data-category');
+            if (category === 'todos' || itemCat === category) {
+                card.style.display = 'block';
+                setTimeout(() => card.style.opacity = '1', 10);
+            } else {
+                card.style.opacity = '0';
+                setTimeout(() => card.style.display = 'none', 300);
+            }
+        });
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.aula-card');
+        cards.forEach((c, i) => {
+            c.style.opacity = '0';
+            c.style.transition = 'all 0.4s ease';
+            setTimeout(() => c.style.opacity = '1', i * 100);
+        });
+    });
+</script>
+
+<div class="container mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold mb-2" style="color: var(--bg-dark-blue);">
+                Resoluções Premium
+            </h2>
+            <p class="mb-0" style="color: var(--icon-light-blue);">
+                Bem-vindo, <strong>{{user.nome}}</strong>! Selecione sua aula.
+            </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <span class="badge px-3 py-2 shadow-sm" 
+                  style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
+                <i class="bi bi-patch-check-fill me-1"></i> Estudante Premium
+            </span>
+        </div>
+    </div>
+
+<div class="d-flex gap-2 mb-4">
+    <button class="btn filter-btn active" data-filter="todos">Todos</button>
+    <button class="btn filter-btn" data-filter="Quimica">Química</button>
+    <button class="btn filter-btn" data-filter="Biologia">Biologia</button>
+</div>
+
+    <div class="row g-4">
+        
+        {{#each aulas}}
+      
+        {{!-- <p class="badge bg-dark">DEBUG: {{this.materia}}</p> --}}
+        <div class="col-md-6 col-lg-4 aula-card" data-category="{{this.materia}}">
+            <div class="card h-100 border-0 rounded-3 overflow-hidden shadow-sm">
+                
+                <div class="position-relative" style="height: 200px; overflow: hidden;">
+                    <img src="https://img.youtube.com/vi/{{this.videoId}}/mqdefault.jpg" 
+                         class="w-100 h-100" 
+                         style="object-fit: cover;"
+                         alt="{{this.titulo}}"
+                         onerror="this.src='data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"225\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"%231c2a33\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"24\" fill=\"%23ffc845\" text-anchor=\"middle\" dy=\".3em\">MESTRES DA RESOLUÇÃO</text></svg>'">
+                    
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                         style="background: rgba(28, 42, 51, 0.7);">
+                        <a href="/geral/aulas/{{this._id}}" 
+                           class="btn rounded-pill px-4 fw-bold shadow"
+                           style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
+                            <i class="bi bi-play-fill me-2"></i> Assistir Aula
+                        </a>
+                    </div>
+                    
+                    <div class="position-absolute top-3 start-3">
+                        {{#ifEquals this.materia 'Quimica'}}
+                            <span class="badge rounded-pill px-3 py-2 fw-medium"
+                                  style="background: rgba(255, 200, 69, 0.2); color: var(--brand-yellow); border: 1px solid var(--brand-yellow);">
+                                Química
+                            </span>
+                        {{else}}
+                            <span class="badge rounded-pill px-3 py-2 fw-medium"
+                                  style="background: rgba(124, 165, 184, 0.2); color: var(--icon-light-blue); border: 1px solid var(--icon-light-blue);">
+                                Biologia
+                            </span>
+                        {{/ifEquals}}
+                    </div>
+                </div>
+                
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bold mb-3" style="color: var(--bg-dark-blue);">
+                        {{this.titulo}}
+                    </h5>
+                    <p class="card-text text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                        {{this.descricao}}
+                    </p>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small style="color: var(--icon-light-blue);">
+                            <i class="bi bi-clock me-1"></i> {{this.duracao}}
+                        </small>
+                        <small style="color: var(--icon-light-blue);">
+                            <i class="bi bi-calendar3 me-1"></i> {{this.ano}}
+                        </small>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white border-top-0 pt-0 pb-4">
+                    {{#if this.pdfUrl}}
+<a href="{{this.pdfUrl}}" 
+   target="_blank" 
+   download
+   class="btn w-100 py-2 fw-medium"
+   style="background: var(--bg-dark-blue); color: white;">
+    <i class="bi bi-file-earmark-pdf-fill me-2"></i> Baixar PDF
+</a>
+{{/if}}
+                    <button class="btn w-100 py-2" 
+                            style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue);"
+                            disabled>
+                        <i class="bi bi-file-earmark me-2"></i> PDF Em Breve
+                    </button>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+        {{else}}
+        <div class="col-12 text-center py-5">
+            <i class="bi bi-flask display-1" style="color: var(--icon-light-blue);"></i>
+            <h5 class="fw-bold mt-3" style="color: var(--bg-dark-blue);">Em preparação</h5>
+            <p class="text-muted">Novas resoluções estão sendo processadas pelo Mestre.</p>
+        </div>
+        {{/each}}
+    </div>
+</div>
+

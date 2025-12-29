@@ -1,0 +1,15 @@
+# Dependências (nunca enviar, são pesadas)
+node_modules/
+
+# Variáveis de ambiente (contêm suas senhas)
+.env
+
+# Logs e arquivos de sistema
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Pasta de uploads temporários (opcional)
+src/public/pdfs/*.tmp

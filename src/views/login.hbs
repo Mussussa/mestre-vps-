@@ -1,0 +1,496 @@
+<div class="row justify-content-center mt-5">
+    {{_mensagens}}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden" style="border: 2px solid var(--brand-yellow);">
+            <!-- CABEÇALHO COM IDENTIDADE VISUAL -->
+            <div class="card-header text-center py-4 px-3" 
+                 style="background: var(--bg-dark-blue);">
+                
+                <!-- LOGOTIPO E ÍCONE CIENTÍFICO -->
+                <div class="brand-logo-login mb-3">
+                    <div class="icon-circle d-inline-flex align-items-center justify-content-center rounded-circle" 
+                         style="width: 70px; height: 70px; background: rgba(255, 200, 69, 0.2); border: 3px solid var(--brand-yellow);">
+                        <i class="bi bi-key-fill fs-3" style="color: var(--brand-yellow);"></i>
+                    </div>
+                </div>
+                
+                <h3 class="fw-bold mb-1" style="color: var(--brand-yellow); letter-spacing: 1px;">
+                    MESTRES DA RESOLUÇÃO
+                </h3>
+                <p class="small mb-3 opacity-85" style="color: var(--icon-light-blue);">
+                    Acesso à Plataforma Científica
+                </p>
+                
+                <!-- ALERTA DE ATIVAÇÃO -->
+                <div class="activation-alert alert-dismissible fade show mt-3 mb-2 p-3" 
+                     style="background: rgba(255, 200, 69, 0.1); border: 1px solid var(--brand-yellow); border-radius: 8px;" 
+                     role="alert">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" style="filter: brightness(0) invert(1);"></button>
+                    <p class="small mb-2 fw-medium" style="color: var(--brand-yellow);">
+                        <i class="bi bi-stars me-1"></i> Para aceder ao modo premium, ative sua conta:
+                    </p>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="https://wa.me/258860752285" 
+                           class="btn btn-sm d-flex align-items-center justify-content-center gap-2 py-2"
+                           style="background: #25D366; color: white; border: none;">
+                            <i class="bi bi-whatsapp"></i>
+                            <span>WhatsApp: +258 86 075 2285</span>
+                        </a>
+                        <a href="mailto:mestresdaresolucao@gmail.com" 
+                           class="btn btn-sm d-flex align-items-center justify-content-center gap-2 py-2"
+                           style="background: transparent; color: var(--icon-light-blue); border: 1px solid var(--icon-light-blue);">
+                            <i class="bi bi-envelope"></i>
+                            <span>E-mail: mestresdaresolucao@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO DE LOGIN -->
+            <div class="card-body p-4 p-md-5" style="background: #f8f9fa;">
+                <!-- DECORAÇÃO CIENTÍFICA -->
+                <div class="science-decoration text-center mb-4">
+                    <code class="chemical-formula px-3 py-1 rounded" 
+                          style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue); font-size: 0.9rem;">
+                        H₂SO₄ • Login • C₆H₁₂O₆
+                    </code>
+                </div>
+                
+                <form action="/geral/logintrue" method="POST">
+                    <!-- CAMPO E-MAIL -->
+                    <input type="hidden" name="_csrf" value="{{_csrf}}">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+                            <i class="bi bi-envelope me-2" style="color: var(--icon-light-blue);"></i>E-mail
+                        </label>
+                        <div class="input-group input-group-lg border rounded-3 overflow-hidden" 
+                             style="border-color: #dee2e6 !important;">
+                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+                                <i class="bi bi-at" style="color: var(--icon-light-blue);"></i>
+                            </span>
+                            <input type="email" 
+                                   name="email" 
+                                   class="form-control border-0 ps-2" 
+                                   placeholder="seu.email@gmail.com" 
+                                   required
+                                   style="background: transparent;">
+                        </div>
+                        <small class="text-muted mt-1 d-block">
+                            <i class="bi bi-info-circle me-1" style="color: var(--icon-light-blue);"></i>
+                            Use o e-mail cadastrado
+                        </small>
+                    </div>
+
+                    <!-- CAMPO SENHA -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+                            <i class="bi bi-lock me-2" style="color: var(--icon-light-blue);"></i>Palavra-passe
+                        </label>
+                        <div class="input-group input-group-lg border rounded-3 overflow-hidden"
+                             style="border-color: #dee2e6 !important;">
+                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+                                <i class="bi bi-key" style="color: var(--icon-light-blue);"></i>
+                            </span>
+                            <input type="password" 
+                                   name="password" 
+                                   id="passwordInput"
+                                   class="form-control border-0 ps-2" 
+                                   placeholder="Sua senha secreta" 
+                                   required
+                                   style="background: transparent;">
+                            <button type="button" 
+                                    class="input-group-text bg-white border-0 toggle-password"
+                                    style="border-left: 1px solid #dee2e6; cursor: pointer;">
+                                <i class="bi bi-eye-slash" style="color: var(--icon-light-blue);"></i>
+                            </button>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-1">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check me-1"></i>
+                                Mínimo 6 caracteres
+                            </small>
+                            <a href="#" class="text-decoration-none small" style="color: var(--bg-dark-blue);">
+                                <i class="bi bi-question-circle me-1"></i>
+                                Esqueceu?
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- BOTÃO DE SUBMIT -->
+                    <div class="d-grid mb-4">
+                        <button type="submit" 
+                                class="btn btn-lg fw-bold shadow-sm py-3 rounded-3"
+                                style="background: var(--brand-yellow); color: var(--bg-dark-blue); border: none;">
+                            <i class="bi bi-arrow-right-circle me-2"></i>
+                            Aceder às Resoluções
+                        </button>
+                    </div>
+
+                    <!-- DIVISOR CIENTÍFICO -->
+                    <div class="divider d-flex align-items-center mb-4">
+                        <div class="flex-grow-1 border-top" style="border-color: var(--icon-light-blue) !important;"></div>
+                        <span class="px-3 small fw-medium" style="color: var(--icon-light-blue);">
+                            <i class="bi bi-flask me-1"></i>
+                            OU
+                            <i class="bi bi-dna ms-1"></i>
+                        </span>
+                        <div class="flex-grow-1 border-top" style="border-color: var(--icon-light-blue) !important;"></div>
+                    </div>
+                </form>
+
+                <!-- LINK RÁPIDO PARA EXAMES GRÁTIS -->
+                <div class="text-center mb-4">
+                    <a href="/geral/exames-gratis" 
+                       class="btn btn-sm w-100 py-2 rounded-3"
+                       style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue); border: 1px solid var(--icon-light-blue);">
+                        <i class="bi bi-gift me-2"></i>
+                        Primeiro? Veja uma amostra grátis
+                    </a>
+                </div>
+            </div>
+
+            <!-- RODAPÉ COM LINK PARA REGISTRO -->
+            <div class="card-footer text-center py-4" style="background: white; border-top: 2px solid var(--brand-yellow);">
+                <div class="mb-3">
+                    <p class="mb-2" style="color: var(--bg-dark-blue);">
+                        <i class="bi bi-person-plus me-2" style="color: var(--icon-light-blue);"></i>
+                        Ainda não tem acesso às soluções?
+                    </p>
+                    <a href="/geral/registrar" 
+                       class="btn btn-lg px-4 rounded-3 fw-semibold"
+                       style="background: var(--bg-dark-blue); color: var(--brand-yellow); border: 2px solid var(--brand-yellow);">
+                        <i class="bi bi-person-plus me-2"></i>
+                        Criar Conta Gratuita
+                    </a>
+                </div>
+                
+                <!-- SUPORTE -->
+                <div class="mt-4 pt-3" style="border-top: 1px solid rgba(124, 165, 184, 0.3);">
+                    <p class="small mb-2" style="color: var(--bg-dark-blue);">
+                        <i class="bi bi-headset me-1"></i>
+                        Precisa de ajuda?
+                    </p>
+                    <a href="https://wa.me/258860752285" 
+                       class="text-decoration-none d-inline-flex align-items-center gap-2 fw-medium"
+                       style="color: #25D366;">
+                        <i class="bi bi-whatsapp fs-5"></i>
+                        <span>Suporte via WhatsApp</span>
+                    </a>
+                </div>
+                
+                <!-- ELEMENTOS CIENTÍFICOS -->
+                <div class="science-elements mt-3 pt-3">
+                    <div class="d-flex justify-content-center gap-3">
+                        <span class="badge rounded-pill px-3 py-2" 
+                              style="background: rgba(28, 42, 51, 0.1); color: var(--bg-dark-blue);">
+                            <i class="bi bi-at me-1"></i>Química
+                        </span>
+                        <span class="badge rounded-pill px-3 py-2" 
+                              style="background: rgba(255, 200, 69, 0.1); color: var(--brand-yellow);">
+                            <i class="bi bi-dna me-1"></i>Biologia
+                        </span>
+                        <span class="badge rounded-pill px-3 py-2" 
+                              style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue);">
+                           
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS PERSONALIZADO COM AS CORES DO LOGOTIPO -->
+<style>
+    :root {
+        --bg-dark-blue: #1c2a33;      /* Fundo do logotipo */
+        --brand-yellow: #ffc845;      /* Texto amarelo alaranjado */
+        --icon-light-blue: #7ca5b8;   /* Ícones azul turquesa */
+        --pure-white: #ffffff;
+    }
+    
+    /* ANIMAÇÕES */
+    .card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        animation: cardEntrance 0.6s ease-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(28, 42, 51, 0.15) !important;
+    }
+    
+    @keyframes cardEntrance {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    /* ÍCONE CIRCULAR */
+    .icon-circle {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .icon-circle::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .card:hover .icon-circle {
+        transform: rotate(15deg) scale(1.1);
+    }
+    
+    .card:hover .icon-circle::after {
+        opacity: 1;
+    }
+    
+    /* INPUTS ESTILIZADOS */
+    .input-group:focus-within {
+        border-color: var(--brand-yellow) !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 200, 69, 0.25) !important;
+    }
+    
+    .form-control:focus {
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+    
+    /* BOTÕES */
+    .btn[style*="background: var(--brand-yellow)"] {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn[style*="background: var(--brand-yellow)"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 200, 69, 0.4) !important;
+    }
+    
+    .btn[style*="background: var(--brand-yellow)"]::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .btn[style*="background: var(--brand-yellow)"]:hover::after {
+        opacity: 1;
+    }
+    
+    /* ALERT PERSONALIZADO */
+    .activation-alert {
+        animation: pulse 2s infinite;
+        backdrop-filter: blur(5px);
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.9; }
+    }
+    
+    /* FÓRMULA QUÍMICA */
+    .chemical-formula {
+        font-family: 'Courier New', monospace;
+        letter-spacing: 1px;
+        animation: fadeIn 1s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* ELEMENTOS CIENTÍFICOS */
+    .science-elements .badge {
+        transition: all 0.3s ease;
+    }
+    
+    .science-elements .badge:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* RESPONSIVIDADE */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 2rem !important;
+        }
+        
+        .btn-lg {
+            padding: 0.75rem 1.5rem !important;
+            font-size: 1rem !important;
+        }
+        
+        .science-elements .d-flex {
+            flex-direction: column;
+            gap: 10px !important;
+        }
+        
+        .science-elements .badge {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-6 {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        
+        .card {
+            margin: 0 10px;
+        }
+    }
+    
+    /* EFEITO DE DIGITAÇÃO PARA PLACEHOLDER */
+    .form-control::placeholder {
+        color: #adb5bd;
+        transition: color 0.3s ease;
+    }
+    
+    .form-control:focus::placeholder {
+        color: var(--icon-light-blue);
+    }
+</style>
+
+<!-- SCRIPT PARA INTERATIVIDADE -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // TOGGLE PASSWORD VISIBILITY
+        const togglePasswordBtn = document.querySelector('.toggle-password');
+        const passwordInput = document.getElementById('passwordInput');
+        
+        if (togglePasswordBtn && passwordInput) {
+            togglePasswordBtn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                
+                passwordInput.setAttribute('type', type);
+                
+                if (type === 'text') {
+                    icon.classList.remove('bi-eye-slash');
+                    icon.classList.add('bi-eye');
+                    icon.style.color = 'var(--brand-yellow)';
+                } else {
+                    icon.classList.remove('bi-eye');
+                    icon.classList.add('bi-eye-slash');
+                    icon.style.color = 'var(--icon-light-blue)';
+                }
+            });
+        }
+        
+        // ANIMAÇÃO DOS BADGES CIENTÍFICOS
+        const scienceBadges = document.querySelectorAll('.science-elements .badge');
+        scienceBadges.forEach((badge, index) => {
+            badge.style.animationDelay = `${index * 0.2}s`;
+            badge.style.opacity = '0';
+            
+            setTimeout(() => {
+                badge.style.transition = 'opacity 0.5s ease, transform 0.3s ease';
+                badge.style.opacity = '1';
+            }, 300 + (index * 100));
+        });
+        
+        // EFEITO DE FOCO NOS INPUTS
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            const parentInputGroup = input.closest('.input-group');
+            
+            input.addEventListener('focus', function() {
+                if (parentInputGroup) {
+                    parentInputGroup.style.borderColor = 'var(--brand-yellow)';
+                    parentInputGroup.style.boxShadow = '0 0 0 0.25rem rgba(255, 200, 69, 0.25)';
+                }
+            });
+            
+            input.addEventListener('blur', function() {
+                if (parentInputGroup) {
+                    parentInputGroup.style.borderColor = '#dee2e6';
+                    parentInputGroup.style.boxShadow = 'none';
+                }
+            });
+        });
+        
+        // ANIMAÇÃO DE ENTRADA DO CARD
+        const card = document.querySelector('.card');
+        if (card) {
+            // A animação CSS já cuida disso
+        }
+        
+        // EFEITO DE HOVER NOS BOTÕES DE CONTATO
+        const contactBtns = document.querySelectorAll('.activation-alert a');
+        contactBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.transition = 'transform 0.2s ease';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // VALIDAÇÃO SIMPLES DO FORMULÁRIO
+        const form = document.querySelector('form[action="/geral/logintrue"]');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const email = this.querySelector('input[name="email"]');
+                const password = this.querySelector('input[name="password"]');
+                
+                if (!email.value || !password.value) {
+                    e.preventDefault();
+                    
+                    // Adicionar efeito visual de erro
+                    if (!email.value) {
+                        email.style.border = '2px solid #dc3545';
+                        setTimeout(() => {
+                            email.style.border = '';
+                        }, 2000);
+                    }
+                    
+                    if (!password.value) {
+                        password.style.border = '2px solid #dc3545';
+                        setTimeout(() => {
+                            password.style.border = '';
+                        }, 2000);
+                    }
+                    
+                    // Mostrar mensagem de erro
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'alert alert-danger mt-3';
+                    errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle me-2"></i>Preencha todos os campos obrigatórios.';
+                    
+                    const existingError = form.querySelector('.alert-danger');
+                    if (!existingError) {
+                        form.insertBefore(errorDiv, form.firstChild);
+                        
+                        setTimeout(() => {
+                            errorDiv.remove();
+                        }, 3000);
+                    }
+                }
+            });
+        }
+    });
+</script>

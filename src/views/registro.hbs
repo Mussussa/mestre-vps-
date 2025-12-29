@@ -1,0 +1,726 @@
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden" style="border: 2px solid var(--brand-yellow);">
+            
+            <!-- CABEÇALHO COM IDENTIDADE VISUAL -->
+            <div class="card-header text-center py-4 px-3" 
+                 style="background: var(--bg-dark-blue);">
+                
+                <!-- LOGOTIPO CIENTÍFICO -->
+                <div class="science-icon mb-3">
+                    <div class="icon-circle d-inline-flex align-items-center justify-content-center rounded-circle" 
+                         style="width: 70px; height: 70px; background: rgba(255, 200, 69, 0.2); border: 3px solid var(--brand-yellow);">
+                        <i class="bi bi-flask fs-3" style="color: var(--brand-yellow);"></i>
+                    </div>
+                </div>
+                
+                <h3 class="fw-bold mb-1" style="color: var(--brand-yellow); letter-spacing: 1px;">
+                    MESTRES DA RESOLUÇÃO
+                </h3>
+                <p class="small mb-3 opacity-85" style="color: var(--icon-light-blue);">
+                    <i class="bi bi-mortarboard-fill me-1"></i>
+                    Cadastro Científico: Química & Biologia
+                    <i class="bi bi-dna ms-1"></i>
+                </p>
+                
+                <!-- DECORAÇÃO CIENTÍFICA -->
+                <div class="chemical-decoration mt-2">
+                    <code class="chemical-formula px-3 py-1 rounded" 
+                          style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue); font-size: 0.9rem;">
+                        H₂SO₄ • C₆H₁₂O₆ • ATP
+                    </code>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO DE REGISTRO -->
+            <div class="card-body p-4 p-md-5" style="background: #f8f9fa;">
+                
+                <!-- PROGRESSO DO REGISTRO -->
+                <div class="registration-progress mb-4">
+                    <div class="progress" style="height: 8px; background: rgba(124, 165, 184, 0.1);">
+                        <div class="progress-bar" 
+                             role="progressbar" 
+                             style="width: 25%; background: var(--brand-yellow);"
+                             aria-valuenow="25" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <small class="text-muted">Passo 1 de 4</small>
+                        <small class="text-muted">Cadastro → Ativação → Acesso</small>
+                    </div>
+                </div>
+                
+                <!-- FORMULÁRIO -->
+                <form action="/geral/registro" method="POST" <input type="hidden" name="_csrf" value="{{_csrf}}">
+                id="registrationForm">
+                    
+                    <!-- CAMPO NOME COMPLETO -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+                            <i class="bi bi-person-vcard me-2" style="color: var(--icon-light-blue);"></i>
+                            Nome Completo do Estudante
+                        </label>
+                        <div class="input-group input-group-lg border rounded-3 overflow-hidden" 
+                             style="border-color: #dee2e6 !important;">
+                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+                                <i class="bi bi-person-fill" style="color: var(--icon-light-blue);"></i>
+                            </span>
+                            <input type="text" 
+                                   name="nome" 
+                                   class="form-control border-0 ps-2" 
+                                   placeholder="Ex: Albino Manuel Sitoe" 
+                                   required
+                                   style="background: transparent;">
+                        </div>
+                        <small class="text-muted mt-1 d-block">
+                            <i class="bi bi-info-circle me-1" style="color: var(--icon-light-blue);"></i>
+                            Nome completo como aparece no BI
+                        </small>
+                    </div>
+
+                    <!-- CAMPO E-MAIL -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+                            <i class="bi bi-envelope me-2" style="color: var(--icon-light-blue);"></i>
+                            E-mail Acadêmico
+                        </label>
+                        <div class="input-group input-group-lg border rounded-3 overflow-hidden"
+                             style="border-color: #dee2e6 !important;">
+                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+                                <i class="bi bi-at" style="color: var(--icon-light-blue);"></i>
+                            </span>
+                            <input type="email" 
+                                   name="email" 
+                                   class="form-control border-0 ps-2" 
+                                   placeholder="teu.email@dominio.com" 
+                                   required
+                                   style="background: transparent;">
+                        </div>
+                        <small class="text-muted mt-1 d-block">
+                            <i class="bi bi-shield-check me-1" style="color: var(--icon-light-blue);"></i>
+                            Usaremos para confirmações importantes
+                        </small>
+                    </div>
+
+                    <!-- CAMPO WHATSAPP -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+                            <i class="bi bi-whatsapp me-2" style="color: #25D366;"></i>
+                            WhatsApp (Vodacom/Movitel)
+                        </label>
+                        <div class="input-group input-group-lg border rounded-3 overflow-hidden"
+                             style="border-color: #dee2e6 !important;">
+                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+                                <img src="https://flagcdn.com/w20/mz.png" alt="Moçambique" style="width: 20px;">
+                                <span class="ms-1" style="color: var(--bg-dark-blue);">+258</span>
+                            </span>
+                            <input type="text" 
+                                   name="whatsapp" 
+                                   class="form-control border-0 ps-2" 
+                                   placeholder="84 123 4567 ou 82 987 6543" 
+                                   required
+                                   pattern="^(84|82|85|86|87)[0-9]{7}$"
+                                   style="background: transparent;">
+                        </div>
+                        <div class="form-text" style="color: var(--icon-light-blue);">
+                            <i class="bi bi-chat-dots me-1"></i>
+                            Usaremos este número para libertar seu acesso Premium via WhatsApp
+                        </div>
+                        
+                        <!-- EXEMPLOS DE NÚMEROS -->
+                        <div class="examples mt-2">
+                            <small class="text-muted">
+                                <i class="bi bi-lightbulb me-1" style="color: var(--brand-yellow);"></i>
+                                Exemplos válidos: 
+                                <span class="badge bg-light text-dark ms-1">84 123 4567</span>
+                                <span class="badge bg-light text-dark ms-1">82 987 6543</span>
+                                <span class="badge bg-light text-dark ms-1">86 555 1234</span>
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- CAMPO SENHA -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2" style="color: var(--bg-dark-blue);">
+                            <i class="bi bi-lock me-2" style="color: var(--icon-light-blue);"></i>
+                            Palavra-passe Científica
+                        </label>
+                        <div class="input-group input-group-lg border rounded-3 overflow-hidden"
+                             style="border-color: #dee2e6 !important;">
+                            <span class="input-group-text bg-white border-0" style="border-right: 1px solid #dee2e6;">
+                                <i class="bi bi-key" style="color: var(--icon-light-blue);"></i>
+                            </span>
+                            <input type="password" 
+                                   name="password" 
+                                   id="passwordInput"
+                                   class="form-control border-0 ps-2" 
+                                   placeholder="Crie uma senha segura" 
+                                   required
+                                   minlength="6"
+                                   style="background: transparent;">
+                            <button type="button" 
+                                    class="input-group-text bg-white border-0 toggle-password"
+                                    style="border-left: 1px solid #dee2e6; cursor: pointer;">
+                                <i class="bi bi-eye-slash" style="color: var(--icon-light-blue);"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- INDICADOR DE FORÇA DA SENHA -->
+                        <div class="password-strength mt-2">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <small class="text-muted">Segurança da senha:</small>
+                                <small class="text-muted" id="passwordStrengthText">Fraca</small>
+                            </div>
+                            <div class="progress" style="height: 4px;">
+                                <div class="progress-bar bg-danger" 
+                                     id="passwordStrengthBar" 
+                                     role="progressbar" 
+                                     style="width: 25%"></div>
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                Mínimo 6 caracteres (recomendamos letras, números e símbolos)
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- TERMOS E CONDIÇÕES -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" 
+                                   type="checkbox" 
+                                   id="termsCheckbox" 
+                                   required
+                                   style="border-color: var(--icon-light-blue);">
+                            <label class="form-check-label small text-muted" for="termsCheckbox">
+                                Concordo com os 
+                                <a href="#" class="text-decoration-none" style="color: var(--icon-light-blue);">
+                                    Termos de Serviço
+                                </a> 
+                                e 
+                                <a href="#" class="text-decoration-none" style="color: var(--icon-light-blue);">
+                                    Política de Privacidade
+                                </a>
+                                . Entendo que meu acesso será ativado manualmente pelo Mestre.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- BOTÃO DE SUBMIT -->
+                    <div class="d-grid mb-4">
+                        <button type="submit" 
+                                class="btn btn-lg fw-bold shadow-sm py-3 rounded-3 submit-btn"
+                                style="background: var(--brand-yellow); color: var(--bg-dark-blue); border: none;">
+                            <i class="bi bi-send-check me-2"></i>
+                            Solicitar Acesso ao Mestre
+                        </button>
+                    </div>
+
+                    <!-- INFO DE ATIVAÇÃO -->
+                    <div class="activation-info p-3 rounded-3 mb-4" 
+                         style="background: rgba(124, 165, 184, 0.1); border-left: 4px solid var(--icon-light-blue);">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-info-circle-fill fs-4" style="color: var(--icon-light-blue);"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h6 class="fw-bold mb-1" style="color: var(--bg-dark-blue);">Processo de Ativação</h6>
+                                <p class="small text-muted mb-0">
+                                    Após o cadastro, o Meste entrará em contacto via WhatsApp para confirmar seu acesso.
+                                    Aproveite para esclarecer dúvidas sobre nossos planos Premium.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- LINK DE WHATSAPP DIRETO -->
+                <div class="whatsapp-direct text-center mb-4">
+                    <a href="https://wa.me/258860752285" 
+                       class="btn btn-sm w-100 py-2 rounded-3 d-flex align-items-center justify-content-center gap-2"
+                       style="background: #25D366; color: white; border: none;">
+                        <i class="bi bi-whatsapp fs-5"></i>
+                        <span>Falar diretamente com o Meste via WhatsApp</span>
+                    </a>
+                    <small class="text-muted mt-1 d-block">
+                        <i class="bi bi-lightning-charge me-1"></i>
+                        Resposta em até 2 horas (horário comercial)
+                    </small>
+                </div>
+            </div>
+
+            <!-- RODAPÉ -->
+            <div class="card-footer text-center py-4" style="background: white; border-top: 2px solid var(--brand-yellow);">
+                <div class="mb-3">
+                    <p class="mb-2" style="color: var(--bg-dark-blue);">
+                        <i class="bi bi-door-open me-2" style="color: var(--icon-light-blue);"></i>
+                        Já faz parte da comunidade científica?
+                    </p>
+                    <a href="/geral/login" 
+                       class="btn btn-lg px-4 rounded-3 fw-semibold"
+                       style="background: var(--bg-dark-blue); color: var(--brand-yellow); border: 2px solid var(--brand-yellow);">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        Entrar na Minha Conta
+                    </a>
+                </div>
+                
+                
+            </div>
+        </div>
+        
+        <!-- INFORMAÇÃO DE ANÁLISE -->
+        <div class="analysis-info text-center mt-4">
+            <div class="alert alert-light border-0 p-3 rounded-4 shadow-sm" 
+                 style="background: rgba(255, 200, 69, 0.05); border-left: 4px solid var(--brand-yellow) !important;">
+                <p class="small mb-0" style="color: var(--bg-dark-blue);">
+                    <i class="bi bi-search me-1" style="color: var(--brand-yellow);"></i>
+                    Ao solicitar acesso, seu perfil passará por uma <strong>análise manual</strong> 
+                    pelo Mestre das Resoluções para garantir a qualidade da comunidade científica.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS PERSONALIZADO -->
+<style>
+    :root {
+        --bg-dark-blue: #1c2a33;
+        --brand-yellow: #ffc845;
+        --icon-light-blue: #7ca5b8;
+    }
+    
+    /* ANIMAÇÕES */
+    .card {
+        animation: slideUp 0.6s ease-out;
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(28, 42, 51, 0.15) !important;
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* ÍCONE CIENTÍFICO */
+    .science-icon .icon-circle {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .science-icon .icon-circle::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .card:hover .science-icon .icon-circle {
+        transform: rotate(15deg) scale(1.1);
+    }
+    
+    .card:hover .science-icon .icon-circle::after {
+        opacity: 1;
+    }
+    
+    /* FÓRMULA QUÍMICA */
+    .chemical-formula {
+        font-family: 'Courier New', monospace;
+        letter-spacing: 1px;
+        animation: fadeIn 1s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* INPUTS */
+    .input-group:focus-within {
+        border-color: var(--brand-yellow) !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 200, 69, 0.25) !important;
+    }
+    
+    .form-control:focus {
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+    
+    /* BARRA DE PROGRESSO */
+    .registration-progress .progress-bar {
+        transition: width 0.5s ease;
+        animation: progressPulse 2s infinite;
+    }
+    
+    @keyframes progressPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    /* FORÇA DA SENHA */
+    .password-strength .progress-bar {
+        transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    
+    /* BOTÕES */
+    .submit-btn {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 200, 69, 0.3) !important;
+    }
+    
+    .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+    
+    .submit-btn::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .submit-btn:hover::after {
+        opacity: 1;
+    }
+    
+    /* WHATSAPP BUTTON */
+    .whatsapp-direct .btn {
+        transition: all 0.3s ease;
+    }
+    
+    .whatsapp-direct .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+    }
+    
+    /* TESTIMONIAL */
+    .quote {
+        animation: fadeInUp 0.8s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* ALERT DE ANÁLISE */
+    .analysis-info .alert {
+        animation: borderGlow 2s infinite alternate;
+    }
+    
+    @keyframes borderGlow {
+        from { border-left-color: var(--brand-yellow); }
+        to { border-left-color: var(--icon-light-blue); }
+    }
+    
+    /* EXEMPLOS DE NÚMEROS */
+    .examples .badge {
+        transition: all 0.3s ease;
+    }
+    
+    .examples .badge:hover {
+        background: var(--brand-yellow) !important;
+        color: var(--bg-dark-blue) !important;
+        transform: translateY(-2px);
+    }
+    
+    /* RESPONSIVIDADE */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 2rem !important;
+        }
+        
+        .btn-lg {
+            padding: 0.75rem 1.5rem !important;
+            font-size: 1rem !important;
+        }
+        
+        .input-group-lg {
+            font-size: 1rem !important;
+        }
+        
+        .chemical-formula {
+            font-size: 0.8rem !important;
+        }
+        
+        .testimonial {
+            margin-top: 1.5rem !important;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-6 {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        
+        .examples .badge {
+            display: block;
+            width: 100%;
+            margin-bottom: 5px;
+            margin-left: 0 !important;
+        }
+    }
+</style>
+
+<!-- SCRIPTS PARA INTERATIVIDADE -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // TOGGLE VISIBILIDADE DA SENHA
+        const togglePasswordBtn = document.querySelector('.toggle-password');
+        const passwordInput = document.getElementById('passwordInput');
+        
+        if (togglePasswordBtn && passwordInput) {
+            togglePasswordBtn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                
+                passwordInput.setAttribute('type', type);
+                
+                if (type === 'text') {
+                    icon.classList.remove('bi-eye-slash');
+                    icon.classList.add('bi-eye');
+                    icon.style.color = 'var(--brand-yellow)';
+                } else {
+                    icon.classList.remove('bi-eye');
+                    icon.classList.add('bi-eye-slash');
+                    icon.style.color = 'var(--icon-light-blue)';
+                }
+            });
+        }
+        
+        // VALIDAÇÃO DA FORÇA DA SENHA
+        if (passwordInput) {
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                let text = 'Muito Fraca';
+                let color = 'bg-danger';
+                let width = 25;
+                
+                // Verificar comprimento
+                if (password.length >= 6) strength++;
+                if (password.length >= 8) strength++;
+                
+                // Verificar complexidade
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                // Definir nível baseado no strength
+                if (strength === 0) {
+                    text = 'Muito Fraca';
+                    color = 'bg-danger';
+                    width = 25;
+                } else if (strength <= 2) {
+                    text = 'Fraca';
+                    color = 'bg-warning';
+                    width = 40;
+                } else if (strength <= 3) {
+                    text = 'Média';
+                    color = 'bg-info';
+                    width = 60;
+                } else if (strength <= 4) {
+                    text = 'Forte';
+                    color = 'bg-primary';
+                    width = 80;
+                } else {
+                    text = 'Muito Forte';
+                    color = 'bg-success';
+                    width = 100;
+                }
+                
+                // Atualizar visual
+                strengthBar.className = 'progress-bar ' + color;
+                strengthBar.style.width = width + '%';
+                strengthText.textContent = text;
+                strengthText.style.color = getComputedStyle(strengthBar).backgroundColor;
+            });
+        }
+        
+        // VALIDAÇÃO DO WHATSAPP
+        const whatsappInput = document.querySelector('input[name="whatsapp"]');
+        if (whatsappInput) {
+            whatsappInput.addEventListener('input', function() {
+                // Remover espaços e caracteres não numéricos
+                let value = this.value.replace(/\D/g, '');
+                
+                // Formatar visualmente
+                if (value.length > 2) {
+                    value = value.substring(0, 2) + ' ' + value.substring(2);
+                }
+                if (value.length > 6) {
+                    value = value.substring(0, 6) + ' ' + value.substring(6);
+                }
+                if (value.length > 10) {
+                    value = value.substring(0, 10);
+                }
+                
+                this.value = value;
+                
+                // Validar prefixo
+                const prefix = value.substring(0, 2);
+                const validPrefixes = ['84', '82', '85', '86', '87'];
+                
+                if (prefix && !validPrefixes.includes(prefix)) {
+                    this.style.borderColor = '#dc3545';
+                    this.style.boxShadow = '0 0 0 0.25rem rgba(220, 53, 69, 0.25)';
+                } else {
+                    this.style.borderColor = '';
+                    this.style.boxShadow = '';
+                }
+            });
+        }
+        
+        // VALIDAÇÃO DO FORMULÁRIO
+        const form = document.getElementById('registrationForm');
+        const submitBtn = form.querySelector('.submit-btn');
+        
+        if (form && submitBtn) {
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                const inputs = form.querySelectorAll('input[required]');
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.style.borderColor = '#dc3545';
+                        setTimeout(() => {
+                            input.style.borderColor = '';
+                        }, 2000);
+                    }
+                });
+                
+                // Verificar termos
+                const termsCheckbox = document.getElementById('termsCheckbox');
+                if (!termsCheckbox.checked) {
+                    isValid = false;
+                    termsCheckbox.style.borderColor = '#dc3545';
+                    setTimeout(() => {
+                        termsCheckbox.style.borderColor = '';
+                    }, 2000);
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    
+                    // Mostrar mensagem de erro
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'alert alert-danger mt-3';
+                    errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle me-2"></i>Por favor, preencha todos os campos obrigatórios e aceite os termos.';
+                    
+                    const existingError = form.querySelector('.alert-danger');
+                    if (!existingError) {
+                        form.insertBefore(errorDiv, form.firstChild);
+                        
+                        setTimeout(() => {
+                            errorDiv.remove();
+                        }, 3000);
+                    }
+                } else {
+                    // Animação de carregamento
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Processando solicitação...';
+                    
+                    // Simular envio (em produção, isso seria removido)
+                    setTimeout(() => {
+                        submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Solicitação Enviada!';
+                        submitBtn.style.background = 'var(--icon-light-blue)';
+                    }, 1500);
+                }
+            });
+        }
+        
+        // ANIMAÇÃO DO PROGRESS BAR AO ROLAR
+        const progressBar = document.querySelector('.registration-progress .progress-bar');
+        if (progressBar) {
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight;
+                
+                const scrollPercentage = (scrollPosition / (documentHeight - windowHeight)) * 100;
+                const progressWidth = Math.min(25 + (scrollPercentage * 0.75), 100);
+                
+                progressBar.style.width = progressWidth + '%';
+            });
+        }
+        
+        // EFEITO DE DIGITAÇÃO NO PLACEHOLDER DO WHATSAPP
+        const whatsappPlaceholder = "84 123 4567 ou 82 987 6543";
+        let i = 0;
+        let typing = true;
+        
+        function typeWhatsappPlaceholder() {
+            if (whatsappInput && !whatsappInput.value && !whatsappInput.matches(':focus')) {
+                if (typing) {
+                    if (i < whatsappPlaceholder.length) {
+                        whatsappInput.placeholder = whatsappPlaceholder.substring(0, i + 1);
+                        i++;
+                        setTimeout(typeWhatsappPlaceholder, 50);
+                    } else {
+                        typing = false;
+                        setTimeout(typeWhatsappPlaceholder, 2000);
+                    }
+                } else {
+                    if (i > 0) {
+                        whatsappInput.placeholder = whatsappPlaceholder.substring(0, i - 1);
+                        i--;
+                        setTimeout(typeWhatsappPlaceholder, 30);
+                    } else {
+                        typing = true;
+                        setTimeout(typeWhatsappPlaceholder, 500);
+                    }
+                }
+            }
+        }
+        
+        // Iniciar efeito de digitação após um delay
+        setTimeout(typeWhatsappPlaceholder, 1000);
+        
+        // Restaurar placeholder quando o campo ganhar foco
+        if (whatsappInput) {
+            whatsappInput.addEventListener('focus', function() {
+                this.placeholder = "84 123 4567 ou 82 987 6543";
+            });
+        }
+    });
+</script>

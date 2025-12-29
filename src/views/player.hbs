@@ -1,0 +1,147 @@
+<div class="container-fluid mt-4 px-4">
+    <div class="row g-4">
+        
+        <!-- Player de Vídeo -->
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-3 mb-4">
+                <div class="ratio ratio-16x9">
+                    <iframe src="{{aula.videoUrl}}" 
+                            title="{{aula.titulo}}" 
+                            allowfullscreen
+                            style="border: none;">
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Informações da Aula -->
+            <div class="row align-items-start mb-3">
+    <div class="col-md-8">
+        <h3 class="fw-bold text-dark mb-1">{{aula.titulo}}</h3>
+        <span class="badge" style="background: var(--brand-yellow); color: var(--bg-dark-blue); padding: 8px 12px;">
+            {{aula.materia}}
+        </span>
+        <p class="text-muted mt-2">{{aula.descricao}}</p>
+    </div>
+    
+    <div class="col-md-4 d-flex flex-column gap-2 align-items-md-end">
+        {{#if aula.videoLinkOriginal}}
+        <a href="{{aula.videoLinkOriginal}}" 
+           target="_blank" 
+           class="btn btn-outline-danger btn-sm d-flex align-items-center gap-2 fw-bold w-100 justify-content-center">
+             <i class="bi bi-heart-fill"></i> Dar Like no YouTube
+        </a>
+        {{/if}}
+
+        {{#if aula.pdfUrl}}
+        <a href="/pdfs/{{aula.pdfUrl}}" 
+           download 
+           class="btn btn-sm d-flex align-items-center gap-2 shadow-sm w-100 justify-content-center"
+           style="background: var(--bg-dark-blue); color: white; border: none;">
+            <i class="bi bi-file-earmark-pdf-fill"></i> Baixar PDF
+        </a>
+        {{/if}}
+    </div>
+</div>
+        </div>
+
+        <!-- Playlist Lateral -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header text-white py-3" style="background: var(--bg-dark-blue);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-collection-play me-2" style="color: var(--brand-yellow);"></i>
+                        Playlist
+                    </h5>
+                </div>
+                
+                <div class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                    {{#each playlist}}
+                    <a href="/geral/aulas/{{this._id}}" 
+                       class="list-group-item list-group-item-action py-3 border-0 {{#ifEquals this._id ../aula._id}}active{{/ifEquals}}">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="play-icon">
+                                {{#ifEquals this._id ../aula._id}}
+                                    <i class="bi bi-play-circle-fill fs-5" style="color: var(--brand-yellow);"></i>
+                                {{else}}
+                                    <i class="bi bi-play-circle fs-5" style="color: var(--icon-light-blue);"></i>
+                                {{/ifEquals}}
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-truncate" style="max-width: 200px; color: var(--bg-dark-blue);">
+                                    {{this.titulo}}
+                                </h6>
+                                <small style="color: var(--icon-light-blue);">Mestres da Resolução</small>
+                            </div>
+                        </div>
+                    </a>
+                    {{/each}}
+                </div>
+                
+                <div class="card-footer bg-white text-center py-3 border-top">
+                    <a href="/geral/aulaspremium" 
+                       class="btn btn-sm w-100"
+                       style="background: var(--icon-light-blue); color: white; border: none;">
+                        Voltar para Aulas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- CSS Minimalista -->
+<style>
+    :root {
+        --bg-dark-blue: #1c2a33;
+        --brand-yellow: #ffc845;
+        --icon-light-blue: #7ca5b8;
+    }
+    
+    /* Aula ativa */
+    .list-group-item.active {
+        background-color: rgba(255, 200, 69, 0.1) !important;
+        border-left: 4px solid var(--brand-yellow) !important;
+    }
+    
+    /* Hover nas aulas */
+    .list-group-item:hover:not(.active) {
+        background-color: rgba(124, 165, 184, 0.05);
+    }
+    
+    /* Scrollbar personalizada */
+    .list-group-flush::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .list-group-flush::-webkit-scrollbar-thumb {
+        background: var(--icon-light-blue);
+        border-radius: 10px;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 992px) {
+        .col-lg-8, .col-lg-4 {
+            width: 100%;
+        }
+        
+        .d-flex {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+</style>
+
+<!-- Script Simples -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Scroll para aula ativa na playlist
+        const activeLesson = document.querySelector('.list-group-item.active');
+        if (activeLesson && activeLesson.parentElement.scrollHeight > 400) {
+            activeLesson.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Atualizar título da página
+        document.title = "Mestres da Resolução - " + "{{aula.titulo}}";
+    });
+</script>

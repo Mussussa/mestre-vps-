@@ -1,0 +1,40 @@
+{
+  "name": "plataforma-cursos",
+  "version": "1.0.0",
+  "description": "Plataforma web de cursos online com autenticação, controle de acesso e MongoDB",
+  "main": "src/app.js",
+  "type": "commonjs",
+  "author": "Ismael Chaibo",
+  "license": "ISC",
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "plataforma-cursos",
+    "educacao",
+    "passport"
+  ],
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.89.0",
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "csurf": "^1.11.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.0",
+    "express-handlebars": "^8.0.3",
+    "express-session": "^1.18.2",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.2.0",
+    "mongoose": "^9.0.2",
+    "multer": "^2.0.2",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

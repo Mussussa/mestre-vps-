@@ -1,0 +1,65 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white py-3">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-plus-circle me-2"></i>Cadastrar Nova Aula</h4>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form action="/geral/admin/aulas/nova" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_csrf" value="{{_csrf}}">
+
+                        <div class="mb-3">
+                            <label for="titulo" class="form-label fw-bold">Título da Aula</label>
+                            <input type="text" name="titulo" class="form-control form-control-lg" placeholder="Ex: Resolução UEM 2024 - Química" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="materia" class="form-label fw-bold">Disciplina</label>
+                                <select name="materia" class="form-select" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="Quimica">Química</option>
+                                    <option value="Biologia">Biologia</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="pdfFile" class="form-label fw-bold">Arquivo PDF da Resolução</label>
+                                <input type="file" name="pdfFile" class="form-control" accept="application/pdf">
+                                <div class="form-text">O arquivo será enviado para o <strong>Supabase Cloud</strong>.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descricao" class="form-label fw-bold">Descrição Curta</label>
+                            <textarea name="descricao" class="form-control" rows="2" placeholder="Ex: Resolução das questões 1 a 15 sobre Estequiometria." required></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="videoUrl" class="form-label fw-bold">Link do Vídeo (YouTube)</label>
+                            <input type="text" name="videoUrl" class="form-control" placeholder="Cole o link normal do YouTube aqui" required>
+                            <div class="form-text text-muted">
+                                Dica: Pode colar o link normal (watch?v=...), o servidor converterá automaticamente.
+                            </div>
+                        </div>
+
+                        <div class="form-check form-switch mb-4 p-3 bg-light rounded border">
+                            <input class="form-check-input ms-0 me-3" type="checkbox" name="isGratis" id="isGratis">
+                            <label class="form-check-label fw-bold text-success" for="isGratis">
+                                Definir como Aula Grátis (Demonstração)
+                            </label>
+                            <div class="small text-muted mt-1">Se marcado, qualquer visitante poderá assistir sem login.</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">Publicar Aula</button>
+                            <a href="/geral/admin" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
