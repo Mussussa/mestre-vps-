@@ -157,21 +157,20 @@ function filterAulas(category, btn) {
                     </div>
                 </div>
                 
-                <div class="card-footer bg-white border-top-0 pt-0 pb-4">
+               <div class="card-footer bg-white border-top-0 pt-0 pb-4">
                     {{#if this.pdfUrl}}
-<a href="{{this.pdfUrl}}" 
-   target="_blank" 
-   download
-   class="btn w-100 py-2 fw-medium"
-   style="background: var(--bg-dark-blue); color: white;">
-    <i class="bi bi-file-earmark-pdf-fill me-2"></i> Baixar PDF
-</a>
-{{/if}}
-                    <button class="btn w-100 py-2" 
-                            style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue);"
-                            disabled>
-                        <i class="bi bi-file-earmark me-2"></i> PDF Em Breve
-                    </button>
+                        <a href="{{this.pdfUrl}}" 
+                           target="_blank" 
+                           class="btn w-100 py-2 fw-medium"
+                           style="background: var(--bg-dark-blue); color: white;">
+                            <i class="bi bi-file-earmark-pdf-fill me-2"></i> Baixar PDF
+                        </a>
+                    {{else}}
+                        <button class="btn w-100 py-2" 
+                                style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue);"
+                                disabled>
+                            <i class="bi bi-file-earmark me-2"></i> PDF Em Breve
+                        </button>
                     {{/if}}
                 </div>
             </div>
@@ -183,6 +182,3 @@ function filterAulas(category, btn) {
             <p class="text-muted">Novas resoluções estão sendo processadas pelo Mestre.</p>
         </div>
         {{/each}}
-    </div>
-</div>
-
