@@ -1,39 +1,10 @@
 <script>
-function filterAulas(category, btn) {
-    // 1. Log de Debug no Navegador (Aperte F12 para ver)
-    console.log("Filtrando por:", category);
-
-    // 2. Atualizar aparência dos botões
-    document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('active');
-        b.style.background = 'transparent';
-        b.style.color = ''; // Reseta para o padrão do CSS
-    });
-    btn.classList.add('active');
-    btn.style.background = 'var(--brand-yellow)';
-    btn.style.color = 'var(--bg-dark-blue)';
-
-    // 3. Filtrar os Cards
-    const cards = document.querySelectorAll('.aula-card');
-    
-    cards.forEach(card => {
-        // Trim remove espaços e toLowerCase ignora se é maiúsculo/minúsculo
-        const materiaNoCard = card.getAttribute('data-category').trim();
-        
-        console.log("Materia no Card:", materiaNoCard);
-
-        if (category === 'todos' || materiaNoCard === category) {
-            card.style.display = 'block';
-            card.style.opacity = '1';
-        } else {
-            card.style.display = 'none';
-        }
-    });
-}
-        // 1. Resetar botões
+    function filterAulas(category, btn) {
+        // 1. Atualizar aparência dos botões
         document.querySelectorAll('.filter-btn').forEach(b => {
             b.classList.remove('active');
             b.style.background = 'transparent';
+            // Cores padrão baseadas no seu CSS
             if (b.innerText.includes('Química')) {
                 b.style.color = 'var(--brand-yellow)';
                 b.style.border = '2px solid var(--brand-yellow)';
@@ -41,21 +12,21 @@ function filterAulas(category, btn) {
                 b.style.color = 'var(--icon-light-blue)';
                 b.style.border = '2px solid var(--icon-light-blue)';
             } else {
-                b.style.color = 'var(--bg-dark-blue)';
+                b.style.color = 'white';
                 b.style.border = '2px solid var(--brand-yellow)';
             }
         });
 
-        // 2. Ativar atual
+        // 2. Ativar botão clicado
         btn.classList.add('active');
         btn.style.background = 'var(--brand-yellow)';
         btn.style.color = 'var(--bg-dark-blue)';
 
-        // 3. Filtrar Cards
+        // 3. Filtrar os Cards
         const cards = document.querySelectorAll('.aula-card');
         cards.forEach(card => {
-            const itemCat = card.getAttribute('data-category');
-            if (category === 'todos' || itemCat === category) {
+            const materiaNoCard = card.getAttribute('data-category').trim();
+            if (category === 'todos' || materiaNoCard === category) {
                 card.style.display = 'block';
                 setTimeout(() => card.style.opacity = '1', 10);
             } else {
@@ -65,7 +36,7 @@ function filterAulas(category, btn) {
         });
     }
 
-    // Inicialização
+    // Inicialização suave
     document.addEventListener('DOMContentLoaded', () => {
         const cards = document.querySelectorAll('.aula-card');
         cards.forEach((c, i) => {
@@ -94,17 +65,14 @@ function filterAulas(category, btn) {
         </div>
     </div>
 
-<div class="d-flex gap-2 mb-4">
-    <button class="btn filter-btn active" data-filter="todos">Todos</button>
-    <button class="btn filter-btn" data-filter="Quimica">Química</button>
-    <button class="btn filter-btn" data-filter="Biologia">Biologia</button>
-</div>
+    <div class="d-flex gap-2 mb-4">
+        <button class="btn filter-btn active" onclick="filterAulas('todos', this)" style="border: 2px solid var(--brand-yellow);">Todos</button>
+        <button class="btn filter-btn" onclick="filterAulas('Quimica', this)" style="border: 2px solid var(--brand-yellow); color: var(--brand-yellow);">Química</button>
+        <button class="btn filter-btn" onclick="filterAulas('Biologia', this)" style="border: 2px solid var(--icon-light-blue); color: var(--icon-light-blue);">Biologia</button>
+    </div>
 
     <div class="row g-4">
-        
         {{#each aulas}}
-      
-        {{!-- <p class="badge bg-dark">DEBUG: {{this.materia}}</p> --}}
         <div class="col-md-6 col-lg-4 aula-card" data-category="{{this.materia}}">
             <div class="card h-100 border-0 rounded-3 overflow-hidden shadow-sm">
                 
@@ -113,7 +81,7 @@ function filterAulas(category, btn) {
                          class="w-100 h-100" 
                          style="object-fit: cover;"
                          alt="{{this.titulo}}"
-                         onerror="this.src='data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"225\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"%231c2a33\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"24\" fill=\"%23ffc845\" text-anchor=\"middle\" dy=\".3em\">MESTRES DA RESOLUÇÃO</text></svg>'">
+                         onerror="this.src='https://via.placeholder.com/400x225?text=Mestre+das+Resoluções'">
                     
                     <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
                          style="background: rgba(28, 42, 51, 0.7);">
@@ -124,15 +92,15 @@ function filterAulas(category, btn) {
                         </a>
                     </div>
                     
-                    <div class="position-absolute top-3 start-3">
+                    <div class="position-absolute top-0 start-0 p-3">
                         {{#ifEquals this.materia 'Quimica'}}
                             <span class="badge rounded-pill px-3 py-2 fw-medium"
-                                  style="background: rgba(255, 200, 69, 0.2); color: var(--brand-yellow); border: 1px solid var(--brand-yellow);">
+                                  style="background: rgba(255, 200, 69, 0.9); color: var(--bg-dark-blue);">
                                 Química
                             </span>
                         {{else}}
                             <span class="badge rounded-pill px-3 py-2 fw-medium"
-                                  style="background: rgba(124, 165, 184, 0.2); color: var(--icon-light-blue); border: 1px solid var(--icon-light-blue);">
+                                  style="background: rgba(124, 165, 184, 0.9); color: white;">
                                 Biologia
                             </span>
                         {{/ifEquals}}
@@ -143,7 +111,7 @@ function filterAulas(category, btn) {
                     <h5 class="card-title fw-bold mb-3" style="color: var(--bg-dark-blue);">
                         {{this.titulo}}
                     </h5>
-                    <p class="card-text text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                    <p class="card-text text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5; height: 4.5em; overflow: hidden;">
                         {{this.descricao}}
                     </p>
                     
@@ -157,7 +125,7 @@ function filterAulas(category, btn) {
                     </div>
                 </div>
                 
-               <div class="card-footer bg-white border-top-0 pt-0 pb-4">
+                <div class="card-footer bg-white border-top-0 pt-0 pb-4">
                     {{#if this.pdfUrl}}
                         <a href="{{this.pdfUrl}}" 
                            target="_blank" 
@@ -182,3 +150,5 @@ function filterAulas(category, btn) {
             <p class="text-muted">Novas resoluções estão sendo processadas pelo Mestre.</p>
         </div>
         {{/each}}
+    </div>
+</div>
