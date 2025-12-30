@@ -89,7 +89,13 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(flash());
 
-app.use(csrf());
+// Middleware para ignorar CSRF apenas na rota de upload de aula
+app.use((req, res, next) => {
+    if (req.path === '/geral/admin/aulas/nova' && req.method === 'POST') {
+        return next();
+    }
+    csrf()(req, res, next);
+});
 
 app.use((req, res, next) => {
     res.locals.msg_sucesso = req.flash('success_msg');
