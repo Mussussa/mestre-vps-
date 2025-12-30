@@ -89,7 +89,22 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(flash());
 
-app.use(csrf());
+// Middleware de CSRF com exceção para rotas administrativas críticas no Render
+app.use((req, res, next) => {
+    const rotasLivres = [
+        '/geral/admin/aulas/nova',
+        '/geral/aprovar',
+        '/geral/remover'
+    ];
+
+    // Se a URL começar com alguma das rotas acima, pula a checagem de segurança CSRF
+    if (rotasLivres.some(rota => req.path.startsWith(rota)) && req.method === 'POST') {
+        return next();
+    }
+    
+    // Para as demais rotas, aplica o CSRF normalmente
+    csrf()(req, res, next);
+});
 
 app.use((req, res, next) => {
     res.locals.msg_sucesso = req.flash('success_msg');
