@@ -75,11 +75,12 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(session({
     secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false, // Importante mudar para false
+    proxy: true, // Essencial para o Render
     cookie: {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production', 
-        sameSite: 'lax',
+        secure: true, // Obrigatório em produção (HTTPS)
+        sameSite: 'none', // Permite que o token persista no redirecionamento do Render
         maxAge: 1000 * 60 * 60 * 24 
     }
 }));
