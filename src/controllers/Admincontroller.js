@@ -1,6 +1,12 @@
 const User = require('../models/User');
 const Aula = require('../models/Aula');
 const { createClient } = require('@supabase/supabase-js');
+
+// INICIALIZAÇÃO DO SUPABASE DENTRO DO CONTROLLER
+const supabase = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_KEY
+);
 module.exports = {
     // 1. Lista todos os alunos (menos admins)
     admin: async (req, res) => {
