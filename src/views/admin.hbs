@@ -49,20 +49,27 @@
         </div>
     </div>
     <form action="/geral/admin/exames/novo" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="_csrf" value="{{_csrf}}">
-    
-    <label>Título do Exame:</label>
-    <input type="text" name="titulo" class="form-control" placeholder="Ex: Química 2024" required>
+    <input type="text" name="titulo" placeholder="Ex: Matemática I - 2023" class="form-control mb-2">
 
-    <label>Matéria:</label>
-    <select name="materia" class="form-control">
-        <option value="Quimica">Química</option>
-        <option value="Biologia">Biologia</option>
+    <input type="text" name="disciplina" placeholder="Ex: Física, Português, Desenho..." class="form-control mb-2">
+
+    <input type="number" name="ano" placeholder="Ano (Ex: 2024)" class="form-control mb-2">
+
+    <select name="categoria" class="form-select mb-2">
+        <option value="Nacional">Exame Nacional</option>
+        <option value="Admissão">Exame de Admissão</option>
     </select>
 
-    <label>Arquivo PDF do Exame:</label>
-    <input type="file" name="pdfExame" class="form-control" accept="application/pdf" required>
+    <select name="nivel" class="form-select mb-2">
+        <option value="10ª Classe">10ª Classe</option>
+        <option value="12ª Classe">12ª Classe</option>
+        <option value="Universidade">Universidade (Admissão)</option>
+    </select>
 
-    <button type="submit" class="btn btn-primary mt-3">Publicar Exame Nacional</button>
+    <input type="text" name="instituicao" placeholder="Ex: UEM, UP, ou deixe vazio para MINEDH" class="form-control mb-2">
+
+    <input type="file" name="pdfExame" class="form-control mb-3">
+
+    <button type="submit" class="btn btn-primary w-100">Publicar Agora</button>
 </form>
 </div>

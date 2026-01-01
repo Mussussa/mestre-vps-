@@ -22,6 +22,8 @@ router.post('/admin/aprovar/:id',eAdmin, admin.aprovar);
 router.get('/admin/aulas/nova', eAdmin, admin.nova);
 
 router.post('/admin/aulas/nova', eAdmin,upload.single('pdfFile'), admin.novapost);
+// Rota para o Admin salvar o exame
+router.post('/admin/exames/novo', eAdmin ,upload.single('pdfExame'),admin.salvarExame);
 
 
 // Rota para processar o registro

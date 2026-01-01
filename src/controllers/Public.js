@@ -197,4 +197,6 @@ gratis2024b: (req, res) => {
     res.render('aulas_gratis', { exame: exameExemplo });
 }
 
+
+
 };
