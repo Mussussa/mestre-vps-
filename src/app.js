@@ -75,14 +75,18 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(session({
     secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
-    resave: true, // Força a gravação da sessão
-    saveUninitialized: true, // Garante que uma sessão seja criada imediatamente
-    proxy: true, 
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({ 
+        mongoUrl: process.env.MONGO_URI,
+        ttl: 14 * 24 * 60 * 60 // Sessão dura 14 dias no banco
+    }),
+    proxy: true,
     cookie: {
         httpOnly: true,
-        secure: true, 
-        sameSite: 'lax', 
-        maxAge: 1000 * 60 * 60 * 24 
+        secure: true,
+        sameSite: 'lax',
+        maxAge: 1000 * 60 * 60 * 24
     }
 }));
 
