@@ -9,14 +9,13 @@ const passport = require('passport');
 const helmet = require("helmet");
 const csrf = require('csurf');
 const { createClient } = require('@supabase/supabase-js');
-
 const MongoStore = require('connect-mongo');
+
 require('./config/passport')(passport);
 const geral = require("./routes/geral");
 
 const app = express();
 
-// 1. Essencial para CSRF em produção (Render)
 app.set('trust proxy', 1);
 
 app.use(
@@ -47,11 +46,10 @@ const supabase = createClient(
     process.env.SUPABASE_KEY
 );
 
-app.use(express.urlencoded({ extended: true })); 
+// --- AJUSTE 1: Configuração de Body Parsers ANTES de tudo ---
+app.use(express.urlencoded({ extended: true, limit: '50mb' })); 
 app.use(express.json()); 
 
-// --- CORREÇÃO DE CAMINHOS BASEADO NO SEU TREE ---
-// Como o app.js está em /src, e public/views estão em /src, usamos apenas __dirname
 app.use(express.static(path.join(__dirname, "public"))); 
 
 app.engine('hbs', exphbs.engine({
@@ -71,15 +69,15 @@ app.engine('hbs', exphbs.engine({
 }));
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
-// ----------------------------------------------
 
+// --- AJUSTE 2: Sessão robusta com MongoStore ---
 app.use(session({
     secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
-    resave: false,
-    saveUninitialized: false,
+    resave: true, // Alterado para true para garantir persistência no Render
+    saveUninitialized: true, // Alterado para true para evitar perda de cookie inicial
     store: MongoStore.create({ 
         mongoUrl: process.env.MONGO_URI,
-        ttl: 14 * 24 * 60 * 60 // Sessão dura 14 dias no banco
+        collectionName: 'sessions'
     }),
     proxy: true,
     cookie: {
@@ -94,6 +92,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(flash());
 
+// --- AJUSTE 3: Ordem de tratamento de erro e rotas ---
 app.use(csrf());
 
 app.use((req, res, next) => {
@@ -105,11 +104,11 @@ app.use((req, res, next) => {
     next();
 });
 
-// Capturar erro de CSRF Token Inválido
+// Middleware de erro CSRF deve vir ANTES das rotas para interceptar falhas
 app.use((err, req, res, next) => {
     if (err.code === 'EBADCSRFTOKEN') {
-        req.flash('error_msg', 'A sua sessão expirou ou o formulário é inválido. Tente novamente.');
-        return res.redirect('back');
+        req.flash('error_msg', 'A sua sessão expirou ou o formulário é inválido. Por favor, atualize a página.');
+        return res.redirect(req.get('Referrer') || '/');
     }
     next(err);
 });
