@@ -33,10 +33,11 @@
                     <td>{{this.ano}}</td>
                     <td><span class="badge bg-info text-dark">{{this.nivel}} - {{this.instituicao}}</span></td>
                     <td>
-                        <a href="{{this.pdfUrl}}" target="_blank" class="btn btn-sm btn-primary">
-                            <i class="bi bi-download"></i> Baixar
-                        </a>
-                    </td>
+    <a href="{{this.pdfUrl}}" target="_blank" class="btn btn-sm btn-danger d-flex align-items-center gap-1">
+        <i class="bi bi-filetype-pdf"></i> 
+        <span>PDF</span>
+    </a>
+</td>
                 </tr>
                 {{/each}}
             </tbody>
@@ -46,9 +47,17 @@
 
 <script>
 function filterExames() {
+
     const nivel = document.getElementById('filterNivel').value.toLowerCase();
     const search = document.getElementById('searchDiscip').value.toLowerCase();
     const rows = document.querySelectorAll('.exame-row');
+    // Adicione isto dentro da função filterExames() para melhorar a busca
+function normalizeText(text) {
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+// E na hora de comparar:
+const matchesSearch = normalizeText(rowDiscip).includes(normalizeText(search));
 
     rows.forEach(row => {
         const rowNivel = row.getAttribute('data-nivel').toLowerCase();

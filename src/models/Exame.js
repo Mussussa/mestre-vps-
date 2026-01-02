@@ -6,12 +6,11 @@ const ExameSchema = new mongoose.Schema({
     disciplina: { type: String, required: true }, // Português, Matemática, Geografia...
     categoria: { 
         type: String, 
-        enum: ['Nacional', 'Admissão'], 
         required: true 
     },
     nivel: { 
         type: String, 
-        enum: ['10ª Classe', '12ª Classe', 'Universidade'], 
+   
         required: true 
     },
     instituicao: { type: String, default: 'MINEDH' }, // UEM, UP, UniLurio, etc.

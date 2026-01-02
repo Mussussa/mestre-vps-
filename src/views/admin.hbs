@@ -4,7 +4,7 @@
         <a href="/geral/admin" class="btn btn-secondary btn-sm">Gestão de Alunos</a>
     </div>
     
-    <div class="card shadow">
+    <div class="card shadow mb-5">
         <div class="card-header bg-dark text-white">
             <h4 class="mb-0">Painel do Mestre - Gestão de Alunos</h4>
         </div>
@@ -48,28 +48,113 @@
             </div>
         </div>
     </div>
-    <form action="/geral/admin/exames/novo" method="POST" enctype="multipart/form-data">
-    <input type="text" name="titulo" placeholder="Ex: Matemática I - 2023" class="form-control mb-2">
 
-    <input type="text" name="disciplina" placeholder="Ex: Física, Português, Desenho..." class="form-control mb-2">
+    <div class="card shadow mb-5">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Publicar Novo Exame Nacional ou Admissão</h4>
+        </div>
+        <form action="/geral/admin/exames/novo" method="POST" enctype="multipart/form-data" class="card-body bg-light">
+            <input type="hidden" name="_csrf" value="{{_csrf}}">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Tipo de Conteúdo</label>
+                    <select name="nivel" class="form-select" required>
+                        <optgroup label="Ensino Geral">
+                            <option value="10ª Classe">10ª Classe (Nacional)</option>
+                            <option value="12ª Classe">12ª Classe (Nacional)</option>
+                        </optgroup>
+                        <optgroup label="Ensino Superior">
+                            <option value="Universidade">Admissão Universitária</option>
+                        </optgroup>
+                    </select>
+                </div>
 
-    <input type="number" name="ano" placeholder="Ano (Ex: 2024)" class="form-control mb-2">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Disciplina</label>
+                    <select name="disciplina" class="form-select" required>
+                        <option value="Matemática">Matemática</option>
+                        <option value="Português">Português</option>
+                        <option value="Física">Física</option>
+                        <option value="Química">Química</option>
+                        <option value="Biologia">Biologia</option>
+                        <option value="Inglês">Inglês</option>
+                        <option value="História">História</option>
+                        <option value="Geografia">Geografia</option>
+                        <option value="Desenho">Desenho</option>
+                        <option value="Filosofia">Filosofia</option>
+                    </select>
+                </div>
+            </div>
 
-    <select name="categoria" class="form-select mb-2">
-        <option value="Nacional">Exame Nacional</option>
-        <option value="Admissão">Exame de Admissão</option>
-    </select>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Instituição / Universidade</label>
+                    <input type="text" name="instituicao" class="form-control" placeholder="Ex: UEM, UP, ACIPOL ou MINEDH" list="inst-list">
+                    <datalist id="inst-list">
+                        <option value="MINEDH">
+                        <option value="UEM">
+                        <option value="UP">
+                        <option value="UniZambeze">
+                        <option value="UniLúrio">
+                        <option value="ISRI">
+                    </datalist>
+                </div>
 
-    <select name="nivel" class="form-select mb-2">
-        <option value="10ª Classe">10ª Classe</option>
-        <option value="12ª Classe">12ª Classe</option>
-        <option value="Universidade">Universidade (Admissão)</option>
-    </select>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Ano do Exame</label>
+                    <input type="number" name="ano" class="form-control" value="2025" required>
+                </div>
+            </div>
 
-    <input type="text" name="instituicao" placeholder="Ex: UEM, UP, ou deixe vazio para MINEDH" class="form-control mb-2">
+            <div class="mb-4">
+                <label class="form-label fw-bold">Ficheiro PDF</label>
+                <input type="file" name="pdfExame" class="form-control" accept="application/pdf" required>
+            </div>
 
-    <input type="file" name="pdfExame" class="form-control mb-3">
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+                <i class="bi bi-cloud-arrow-up-fill me-2"></i> PUBLICAR NO PORTAL
+            </button>
+        </form>
+    </div>
 
-    <button type="submit" class="btn btn-primary w-100">Publicar Agora</button>
-</form>
+    <div class="card shadow mb-5">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0">Exames Publicados</h4>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Nível</th>
+                            <th>Ano</th>
+                            <th class="text-center">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each exames}}
+                        <tr>
+                            <td><strong>{{this.titulo}}</strong></td>
+                            <td>{{this.nivel}}</td>
+                            <td>{{this.ano}}</td>
+                            <td class="text-center">
+                                <a href="/geral/admin/exames/eliminar/{{this._id}}" 
+                                   class="btn btn-outline-danger btn-sm"
+                                   onclick="return confirm('Atenção Mestre: Deseja mesmo eliminar este exame permanentemente?')">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">Ainda não carregou nenhum exame.</td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>

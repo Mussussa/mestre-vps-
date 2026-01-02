@@ -1,52 +1,3 @@
-<script>
-    function filterAulas(category, btn) {
-        // 1. Atualizar aparência dos botões
-        document.querySelectorAll('.filter-btn').forEach(b => {
-            b.classList.remove('active');
-            b.style.background = 'transparent';
-            // Cores padrão baseadas no seu CSS
-            if (b.innerText.includes('Química')) {
-                b.style.color = 'var(--brand-yellow)';
-                b.style.border = '2px solid var(--brand-yellow)';
-            } else if (b.innerText.includes('Biologia')) {
-                b.style.color = 'var(--icon-light-blue)';
-                b.style.border = '2px solid var(--icon-light-blue)';
-            } else {
-                b.style.color = 'white';
-                b.style.border = '2px solid var(--brand-yellow)';
-            }
-        });
-
-        // 2. Ativar botão clicado
-        btn.classList.add('active');
-        btn.style.background = 'var(--brand-yellow)';
-        btn.style.color = 'var(--bg-dark-blue)';
-
-        // 3. Filtrar os Cards
-        const cards = document.querySelectorAll('.aula-card');
-        cards.forEach(card => {
-            const materiaNoCard = card.getAttribute('data-category').trim();
-            if (category === 'todos' || materiaNoCard === category) {
-                card.style.display = 'block';
-                setTimeout(() => card.style.opacity = '1', 10);
-            } else {
-                card.style.opacity = '0';
-                setTimeout(() => card.style.display = 'none', 300);
-            }
-        });
-    }
-
-    // Inicialização suave
-    document.addEventListener('DOMContentLoaded', () => {
-        const cards = document.querySelectorAll('.aula-card');
-        cards.forEach((c, i) => {
-            c.style.opacity = '0';
-            c.style.transition = 'all 0.4s ease';
-            setTimeout(() => c.style.opacity = '1', i * 100);
-        });
-    });
-</script>
-
 <div class="container mt-4">
     <div class="row mb-4 align-items-center">
         <div class="col-md-8">
@@ -57,7 +8,7 @@
                 Bem-vindo, <strong>{{user.nome}}</strong>! Selecione sua aula.
             </p>
         </div>
-        <div class="col-md-4 text-md-end">
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
             <span class="badge px-3 py-2 shadow-sm" 
                   style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
                 <i class="bi bi-patch-check-fill me-1"></i> Estudante Premium
@@ -65,16 +16,28 @@
         </div>
     </div>
 
-    <div class="d-flex gap-2 mb-4">
-        <button class="btn filter-btn active" onclick="filterAulas('todos', this)" style="border: 2px solid var(--brand-yellow);">Todos</button>
-        <button class="btn filter-btn" onclick="filterAulas('Quimica', this)" style="border: 2px solid var(--brand-yellow); color: var(--brand-yellow);">Química</button>
-        <button class="btn filter-btn" onclick="filterAulas('Biologia', this)" style="border: 2px solid var(--icon-light-blue); color: var(--icon-light-blue);">Biologia</button>
+    <div class="d-flex gap-2 mb-4 overflow-auto pb-2">
+        <button class="btn filter-btn active rounded-pill px-4" 
+                onclick="filterAulas('todos', this)" 
+                style="border: 2px solid var(--brand-yellow);">
+            Todos
+        </button>
+        <button class="btn filter-btn rounded-pill px-4" 
+                onclick="filterAulas('Quimica', this)" 
+                style="border: 2px solid var(--brand-yellow); color: var(--brand-yellow);">
+            Química
+        </button>
+        <button class="btn filter-btn rounded-pill px-4" 
+                onclick="filterAulas('Biologia', this)" 
+                style="border: 2px solid var(--icon-light-blue); color: var(--icon-light-blue);">
+            Biologia
+        </button>
     </div>
 
     <div class="row g-4">
         {{#each aulas}}
         <div class="col-md-6 col-lg-4 aula-card" data-category="{{this.materia}}">
-            <div class="card h-100 border-0 rounded-3 overflow-hidden shadow-sm">
+            <div class="card h-100 border-0 rounded-4 overflow-hidden shadow-sm feature-card">
                 
                 <div class="position-relative" style="height: 200px; overflow: hidden;">
                     <img src="https://img.youtube.com/vi/{{this.videoId}}/mqdefault.jpg" 
@@ -84,60 +47,59 @@
                          onerror="this.src='https://via.placeholder.com/400x225?text=Mestre+das+Resoluções'">
                     
                     <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
-                         style="background: rgba(28, 42, 51, 0.7);">
+                         style="background: rgba(28, 42, 51, 0.6);">
                         <a href="/geral/aulas/{{this._id}}" 
-                           class="btn rounded-pill px-4 fw-bold shadow"
+                           class="btn rounded-pill px-4 fw-bold shadow-lg"
                            style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
-                            <i class="bi bi-play-fill me-2"></i> Assistir Aula
+                            <i class="bi bi-play-fill me-2 fs-5"></i> Assistir Aula
                         </a>
                     </div>
                     
                     <div class="position-absolute top-0 start-0 p-3">
                         {{#ifEquals this.materia 'Quimica'}}
-                            <span class="badge rounded-pill px-3 py-2 fw-medium"
-                                  style="background: rgba(255, 200, 69, 0.9); color: var(--bg-dark-blue);">
+                            <span class="badge rounded-pill px-3 py-2 fw-medium shadow-sm"
+                                  style="background: var(--brand-yellow); color: var(--bg-dark-blue);">
                                 Química
                             </span>
                         {{else}}
-                            <span class="badge rounded-pill px-3 py-2 fw-medium"
-                                  style="background: rgba(124, 165, 184, 0.9); color: white;">
+                            <span class="badge rounded-pill px-3 py-2 fw-medium shadow-sm"
+                                  style="background: var(--icon-light-blue); color: white;">
                                 Biologia
                             </span>
                         {{/ifEquals}}
                     </div>
                 </div>
                 
-                <div class="card-body p-4">
-                    <h5 class="card-title fw-bold mb-3" style="color: var(--bg-dark-blue);">
+                <div class="card-body p-4 bg-white">
+                    <h5 class="card-title fw-bold mb-3" style="color: var(--bg-dark-blue); min-height: 2.4em;">
                         {{this.titulo}}
                     </h5>
-                    <p class="card-text text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5; height: 4.5em; overflow: hidden;">
+                    <p class="card-text text-muted mb-4 small" style="line-height: 1.5; height: 3em; overflow: hidden;">
                         {{this.descricao}}
                     </p>
                     
-                    <div class="d-flex justify-content-between align-items-center">
-                        <small style="color: var(--icon-light-blue);">
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                        <small class="fw-bold" style="color: var(--icon-light-blue);">
                             <i class="bi bi-clock me-1"></i> {{this.duracao}}
                         </small>
-                        <small style="color: var(--icon-light-blue);">
+                        <small class="fw-bold" style="color: var(--icon-light-blue);">
                             <i class="bi bi-calendar3 me-1"></i> {{this.ano}}
                         </small>
                     </div>
                 </div>
                 
-                <div class="card-footer bg-white border-top-0 pt-0 pb-4">
+                <div class="card-footer bg-white border-top-0 pt-0 pb-4 px-4">
                     {{#if this.pdfUrl}}
                         <a href="{{this.pdfUrl}}" 
                            target="_blank" 
-                           class="btn w-100 py-2 fw-medium"
-                           style="background: var(--bg-dark-blue); color: white;">
-                            <i class="bi bi-file-earmark-pdf-fill me-2"></i> Baixar PDF
+                           class="btn btn-outline-dark w-100 py-2 fw-bold rounded-pill">
+                            <i class="bi bi-file-earmark-pdf-fill me-2 text-danger"></i> Baixar PDF
                         </a>
                     {{else}}
-                        <button class="btn w-100 py-2" 
-                                style="background: rgba(124, 165, 184, 0.1); color: var(--icon-light-blue);"
+                        <button class="btn w-100 py-2 rounded-pill" 
+                                style="background: rgba(124, 165, 184, 0.1); color: #ccc;"
                                 disabled>
-                            <i class="bi bi-file-earmark me-2"></i> PDF Em Breve
+                            <i class="bi bi-file-earmark me-2"></i> PDF em breve
                         </button>
                     {{/if}}
                 </div>
@@ -145,10 +107,27 @@
         </div>
         {{else}}
         <div class="col-12 text-center py-5">
-            <i class="bi bi-flask display-1" style="color: var(--icon-light-blue);"></i>
-            <h5 class="fw-bold mt-3" style="color: var(--bg-dark-blue);">Em preparação</h5>
+            <div class="mb-3">
+                <i class="bi bi-flask display-1" style="color: var(--icon-light-blue); opacity: 0.3;"></i>
+            </div>
+            <h5 class="fw-bold" style="color: var(--bg-dark-blue);">Em preparação</h5>
             <p class="text-muted">Novas resoluções estão sendo processadas pelo Mestre.</p>
         </div>
         {{/each}}
     </div>
 </div>
+
+<style>
+    /* Pequeno ajuste para os cards nesta página */
+    .feature-card {
+        transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15) !important;
+    }
+    .filter-btn {
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+</style>

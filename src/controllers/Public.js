@@ -195,6 +195,21 @@ gratis2024b: (req, res) => {
         pdfUrl: "/pdfs/biologia-2019-up.pdf"
     };
     res.render('aulas_gratis', { exame: exameExemplo });
+},
+
+examelist: async (req, res) => {
+    try {
+        // Buscamos todos os exames e usamos .lean() para que o Handlebars consiga ler
+        const exames = await Exame.find().sort({ ano: -1, disciplina: 1 }).lean();
+        
+        res.render('biblioteca', { 
+            title: 'Biblioteca de Exames - Mestre das Resoluções',
+            exames 
+        });
+    } catch (err) {
+        req.flash('error_msg', 'Erro ao carregar a biblioteca.');
+        res.redirect('/');
+    }
 }
 
 

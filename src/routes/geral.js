@@ -24,7 +24,8 @@ router.get('/admin/aulas/nova', eAdmin, admin.nova);
 router.post('/admin/aulas/nova', eAdmin,upload.single('pdfFile'), admin.novapost);
 // Rota para o Admin salvar o exame
 router.post('/admin/exames/novo', eAdmin ,upload.single('pdfExame'),admin.salvarExame);
-
+// Rota para eliminar exame (protegida para admin)
+router.get('/admin/exames/eliminar/:id',  eAdmin , admin.eliminarExame);
 
 // Rota para processar o registro
 router.get('/registrar', public.registrar)
@@ -48,7 +49,7 @@ router.get('/aulas/:id', public.accessaula);
 router.get('/exames-gratis', public.gratis);
 // Rota de Aulas Grátis (Qualquer um acessa, mesmo deslogado)
 router.get('/exames-gratis2019bup', public.gratis2024b);
-
+router.get('/biblioteca', public.examelist);
 
 // Rota para Termos
 router.get('/termos', (req, res) => {

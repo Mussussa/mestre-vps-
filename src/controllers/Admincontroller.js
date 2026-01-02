@@ -135,55 +135,105 @@ module.exports = {
     },
 
     // 5. SALVAR EXAME NACIONAL (Novo método corrigido)
- // 5. SALVAR EXAME (UNIVERSAL: NACIONAL E UNIVERSIDADE)
+// 5. SALVAR EXAME (Lógica Inteligente para Moçambique)
 salvarExame: async (req, res) => {
     try {
-        // Validação de arquivo
+        // Validação básica de ficheiro
         if (!req.file) {
             req.flash('error_msg', 'Por favor, selecione um arquivo PDF para o exame.');
             return res.redirect('/geral/admin');
         }
 
-        const { titulo, ano, disciplina, categoria, nivel, instituicao } = req.body;
+        // Recebendo os dados do novo formulário simplificado
+        const { ano, disciplina, nivel, instituicao } = req.body;
+
+        // Lógica Automática: Se for Universidade, a categoria é 'Admissão'. Caso contrário, 'Nacional'.
+        const categoriaFinal = (nivel === 'Universidade') ? 'Admissão' : 'Nacional';
+        
+        // Instituição Padrão: Se for Nacional e estiver vazio, vira 'MINEDH'
+        const instituicaoFinal = instituicao || 'MINEDH';
+
+        // Geração de Título Automática: Ex: "Exame de Matemática - 12ª Classe (2024)"
+        // Isso poupa o Mestre de ter que inventar nomes
+        const tituloGerado = `Exame de ${disciplina} - ${nivel} (${ano})`;
 
         const file = req.file;
-        // Organizando por pastas dentro do Supabase para não virar bagunça
-        const fileName = `biblioteca/${categoria}/${Date.now()}_${file.originalname.replace(/\s/g, '_')}`;
+        // Organizando as pastas no Supabase por categoria (Nacional ou Admissão)
+        const pathNoStorage = `biblioteca/${categoriaFinal}/${Date.now()}_${file.originalname.replace(/\s/g, '_')}`;
 
         // 1. Upload para o Supabase
         const { data, error } = await supabase.storage
             .from('exames-pdfs')
-            .upload(fileName, file.buffer, { 
+            .upload(pathNoStorage, file.buffer, { 
                 contentType: 'application/pdf',
-                cacheControl: '3600',
                 upsert: false 
             });
 
         if (error) throw error;
 
-        // 2. Pegar URL pública
+        // 2. Pegar URL pública gerada
         const { data: urlData } = supabase.storage
             .from('exames-pdfs')
-            .getPublicUrl(fileName);
+            .getPublicUrl(pathNoStorage);
 
-        // 3. Salvar no MongoDB com os novos campos mistos
+        // 3. Salvar no MongoDB com a estrutura universal
         const novoExame = new Exame({
-            titulo: titulo,
+            titulo: tituloGerado,
             ano: ano,
-            disciplina: disciplina, // Ex: Matemática, Física, Geografia
-            categoria: categoria,   // Ex: Nacional ou Admissão
-            nivel: nivel,           // Ex: 10ª Classe, 12ª Classe ou Universidade
-            instituicao: instituicao || 'MINEDH', // Ex: UEM, UP, ou MINEDH para nacionais
+            disciplina: disciplina,
+            categoria: categoriaFinal, 
+            nivel: nivel,
+            instituicao: instituicaoFinal,
             pdfUrl: urlData.publicUrl
         });
 
         await novoExame.save();
-        req.flash('success_msg', `Exame de ${disciplina} publicado com sucesso!`);
+        
+        req.flash('success_msg', `Sucesso! ${tituloGerado} foi publicado.`);
         res.redirect('/geral/admin');
 
     } catch (err) {
-        console.error("Erro ao carregar exame:", err);
-        req.flash('error_msg', 'Erro técnico ao carregar exame: ' + err.message);
+        console.error("Erro no processamento do exame:", err);
+        req.flash('error_msg', 'Erro ao publicar exame: ' + err.message);
+        res.redirect('/geral/admin');
+    }
+},
+
+// 6. ELIMINAR EXAME (Base de Dados + Supabase)
+eliminarExame: async (req, res) => {
+    try {
+        const id = req.params.id;
+        const exame = await Exame.findById(id);
+
+        if (!exame) {
+            req.flash('error_msg', 'Exame não encontrado.');
+            return res.redirect('/geral/admin');
+        }
+
+        // 1. Extrair o caminho do ficheiro no Supabase a partir da URL
+        // Exemplo de URL: .../storage/v1/object/public/exames-pdfs/biblioteca/Nacional/arquivo.pdf
+        const urlParts = exame.pdfUrl.split('exames-pdfs/');
+        const filePath = urlParts[1]; 
+
+        // 2. Apagar do Supabase Storage
+        const { error: storageError } = await supabase.storage
+            .from('exames-pdfs')
+            .remove([filePath]);
+
+        if (storageError) {
+            console.error("Erro ao apagar no Supabase:", storageError);
+            // Seguimos viagem para apagar pelo menos no MongoDB
+        }
+
+        // 3. Apagar do MongoDB
+        await Exame.findByIdAndDelete(id);
+
+        req.flash('success_msg', 'Exame removido com sucesso!');
+        res.redirect('/geral/admin');
+
+    } catch (err) {
+        console.error("Erro ao eliminar exame:", err);
+        req.flash('error_msg', 'Erro ao eliminar exame.');
         res.redirect('/geral/admin');
     }
 }
