@@ -10,6 +10,7 @@ const helmet = require("helmet");
 const csrf = require('csurf');
 const { createClient } = require('@supabase/supabase-js');
 
+const MongoStore = require('connect-mongo');
 require('./config/passport')(passport);
 const geral = require("./routes/geral");
 
@@ -74,12 +75,12 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(session({
     secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
-    resave: false,
-    saveUninitialized: false, // Importante mudar para false
-    proxy: true, // Essencial para o Render
+    resave: true, // Força a gravação da sessão
+    saveUninitialized: true, // Garante que uma sessão seja criada imediatamente
+    proxy: true, 
     cookie: {
         httpOnly: true,
-        secure: true, // Obrigatório em produção (HTTPS)
+        secure: true, 
         sameSite: 'lax', 
         maxAge: 1000 * 60 * 60 * 24 
     }
