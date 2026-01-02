@@ -46,8 +46,7 @@ const supabase = createClient(
     process.env.SUPABASE_KEY
 );
 
-// --- AJUSTE 1: Configuração de Body Parsers ANTES de tudo ---
-app.use(express.urlencoded({ extended: true, limit: '50mb' })); 
+app.use(express.urlencoded({ extended: true, limit: '10mb' })); 
 app.use(express.json()); 
 
 app.use(express.static(path.join(__dirname, "public"))); 
@@ -70,11 +69,11 @@ app.engine('hbs', exphbs.engine({
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
 
-// --- AJUSTE 2: Sessão robusta com MongoStore ---
+// CONFIGURAÇÃO DE SESSÃO ESTÁVEL
 app.use(session({
     secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
-    resave: true, // Alterado para true para garantir persistência no Render
-    saveUninitialized: true, // Alterado para true para evitar perda de cookie inicial
+    resave: true, // Garante que a sessão seja salva no banco a cada interação
+    saveUninitialized: true, // Garante que o cookie CSRF seja criado no primeiro acesso
     store: MongoStore.create({ 
         mongoUrl: process.env.MONGO_URI,
         collectionName: 'sessions'
@@ -92,7 +91,6 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(flash());
 
-// --- AJUSTE 3: Ordem de tratamento de erro e rotas ---
 app.use(csrf());
 
 app.use((req, res, next) => {
@@ -104,10 +102,11 @@ app.use((req, res, next) => {
     next();
 });
 
-// Middleware de erro CSRF deve vir ANTES das rotas para interceptar falhas
+// CORREÇÃO DO REDIRECIONAMENTO (Fim do erro Deprecated)
 app.use((err, req, res, next) => {
     if (err.code === 'EBADCSRFTOKEN') {
-        req.flash('error_msg', 'A sua sessão expirou ou o formulário é inválido. Por favor, atualize a página.');
+        req.flash('error_msg', 'Sessão inválida. Por favor, atualize a página e tente novamente.');
+        // Usa o Referrer em vez de "back" para evitar o aviso do log
         return res.redirect(req.get('Referrer') || '/');
     }
     next(err);
