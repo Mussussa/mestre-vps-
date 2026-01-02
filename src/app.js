@@ -16,14 +16,18 @@ const geral = require("./routes/geral");
 
 const app = express();
 
-// Segurança: Garantir que o segredo existe
-if (!process.env.SESSION_SECRET) {
-    console.error("❌ ERRO CRÍTICO: SESSION_SECRET não definido no .env");
-    process.exit(1);
-}
+// --- 1. VALIDAÇÃO DE SEGURANÇA (Fail-Fast) ---
+const REQUIRED_ENVS = ['SESSION_SECRET', 'MONGO_URI', 'SUPABASE_URL', 'SUPABASE_KEY'];
+REQUIRED_ENVS.forEach(env => {
+    if (!process.env[env]) {
+        console.error(`❌ ERRO CRÍTICO: Variável de ambiente ${env} não definida.`);
+        process.exit(1);
+    }
+});
 
 app.set('trust proxy', 1);
 
+// --- 2. MIDDLEWARES DE SEGURANÇA E PARSERS ---
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
@@ -40,20 +44,30 @@ app.use(helmet({
     referrerPolicy: { policy: "no-referrer-when-downgrade" }
 }));
 
-const MONGO_URI = process.env.MONGO_URI;
-mongoose.connect(MONGO_URI)
-    .then(() => console.log('✅ Conectado ao MongoDB Atlas'))
-    .catch(err => console.error('❌ Erro ao conectar ao banco:', err));
-
 app.use(express.urlencoded({ extended: true, limit: '10mb' })); 
 app.use(express.json()); 
 app.use(express.static(path.join(__dirname, "public"))); 
 
-// Handlebars Config
+// --- 3. BANCO DE DADOS E SUPABASE ---
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log('✅ Conectado ao MongoDB Atlas'))
+    .catch(err => console.error('❌ Erro ao conectar ao banco:', err));
+
+const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+
+// --- 4. TEMPLATE ENGINE (BUG DO HELPER CORRIGIDO) ---
 app.engine('hbs', exphbs.engine({
     defaultLayout: 'main',
-    runtimeOptions: { allowProtoPropertiesByDefault: true, allowProtoMethodsByDefault: true },
-    helpers: { ifEquals: (arg1, arg2, options) => (arg1 == arg2) ? options.fn(this) : options.inverse(this) },
+    runtimeOptions: {
+        allowProtoPropertiesByDefault: true,
+        allowProtoMethodsByDefault: true,
+    },
+    helpers: {
+        // CORREÇÃO: Usando function tradicional para manter o contexto 'this'
+        ifEquals: function (arg1, arg2, options) {
+            return (arg1 == arg2) ? options.fn(this) : options.inverse(this);
+        }
+    },
     extname: '.hbs',
     layoutsDir: path.join(__dirname, 'views', 'layouts'),
     partialsDir: path.join(__dirname, 'views', 'partials')
@@ -61,14 +75,14 @@ app.engine('hbs', exphbs.engine({
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
 
-// CONFIGURAÇÃO DE SESSÃO (Ajustada conforme sua sugestão 2 e 3)
+// --- 5. SESSÃO E AUTENTICAÇÃO ---
 app.use(session({
     secret: process.env.SESSION_SECRET,
-    resave: false, // Voltamos para false para otimizar I/O
-    saveUninitialized: false, // Não cria sessão para quem não está logado
+    resave: false,
+    saveUninitialized: false,
     store: MongoStore.create({ 
         mongoUrl: process.env.MONGO_URI,
-        collectionName: 'sessions', // Mantido para consistência
+        collectionName: 'sessions',
         touchAfter: 24 * 3600 
     }),
     proxy: true,
@@ -84,14 +98,9 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(flash());
 
-// CONFIGURAÇÃO CSRF (Ajustada conforme sua sugestão 4 e 5)
+// --- 6. CSRF E LOCALS ---
 app.use(csrf({ 
-    value: (req) => {
-        // Proteção contra TypeError se o body for undefined
-        return (req.body && req.body._csrf) || 
-               (req.query && req.query._csrf) || 
-               req.headers['x-csrf-token'];
-    }
+    value: (req) => (req.body && req.body._csrf) || (req.query && req.query._csrf) || req.headers['x-csrf-token'] 
 }));
 
 app.use((req, res, next) => {
@@ -103,20 +112,16 @@ app.use((req, res, next) => {
     next();
 });
 
-// ROTAS
+// --- 7. ROTAS ---
 app.use('/geral', geral);
+app.get('/', (req, res) => res.render('home', { title: 'Home | Mestre das Resoluções' }));
 
-app.get('/', (req, res) => {
-    res.render('home', { title: 'Home | Mestre das Resoluções' });
-});
-
-// MIDDLEWARE DE ERRO GLOBAL (Mover para o FINAL conforme sua sugestão 6)
+// --- 8. TRATAMENTO DE ERROS (FINAL DO PIPELINE) ---
 app.use((err, req, res, next) => {
     if (err.code === 'EBADCSRFTOKEN') {
         req.flash('error_msg', 'A sua sessão de segurança expirou. Por favor, tente novamente.');
-        return res.redirect(req.get('Referer') || '/'); // Sugestão 7 aplicada
+        return res.redirect(req.get('Referer') || '/');
     }
-    // Tratamento genérico de outros erros
     console.error(err.stack);
     res.status(500).send('Algo deu errado no servidor!');
 });
