@@ -71,19 +71,19 @@ app.set('views', path.join(__dirname, 'views'));
 
 // CONFIGURAÇÃO DE SESSÃO ESTÁVEL
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'chave_mestra_mestre_resolucoes',
-    resave: true, // Garante que a sessão seja salva no banco a cada interação
-    saveUninitialized: true, // Garante que o cookie CSRF seja criado no primeiro acesso
+    secret: process.env.SESSION_SECRET || 'chave_mestra_padrao',
+    resave: true,
+    saveUninitialized: true,
     store: MongoStore.create({ 
         mongoUrl: process.env.MONGO_URI,
-        collectionName: 'sessions'
+        touchAfter: 24 * 3600 // Atualiza a sessão apenas uma vez a cada 24h (melhora performance)
     }),
     proxy: true,
     cookie: {
         httpOnly: true,
-        secure: true,
+        secure: true, 
         sameSite: 'lax',
-        maxAge: 1000 * 60 * 60 * 24
+        maxAge: 1000 * 60 * 60 * 24 
     }
 }));
 
@@ -91,7 +91,10 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(flash());
 
-app.use(csrf());
+// ... após o passport e session ...
+
+// Configuração do CSRF com suporte a leitura via Query String (necessário para upload)
+app.use(csrf({ value: (req) => req.body._csrf || req.query._csrf || req.headers['x-csrf-token'] }));
 
 app.use((req, res, next) => {
     res.locals.msg_sucesso = req.flash('success_msg');
@@ -102,15 +105,17 @@ app.use((req, res, next) => {
     next();
 });
 
-// CORREÇÃO DO REDIRECIONAMENTO (Fim do erro Deprecated)
+// Middleware de erro CSRF atualizado para ser mais amigável
 app.use((err, req, res, next) => {
     if (err.code === 'EBADCSRFTOKEN') {
-        req.flash('error_msg', 'Sessão inválida. Por favor, atualize a página e tente novamente.');
-        // Usa o Referrer em vez de "back" para evitar o aviso do log
+        console.log("Falha de CSRF detectada em:", req.path); // Log para você debugar no Render
+        req.flash('error_msg', 'A sua sessão de segurança expirou. Por favor, tente enviar o arquivo novamente.');
         return res.redirect(req.get('Referrer') || '/');
     }
     next(err);
 });
+
+
 
 app.use('/geral', geral);
 
