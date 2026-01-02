@@ -80,7 +80,7 @@ app.use(session({
     cookie: {
         httpOnly: true,
         secure: true, // Obrigatório em produção (HTTPS)
-        sameSite: 'none', // Permite que o token persista no redirecionamento do Render
+        sameSite: 'lax', 
         maxAge: 1000 * 60 * 60 * 24 
     }
 }));
@@ -98,6 +98,15 @@ app.use((req, res, next) => {
     res.locals.user = req.user || null;
     res.locals._csrf = req.csrfToken(); 
     next();
+});
+
+// Capturar erro de CSRF Token Inválido
+app.use((err, req, res, next) => {
+    if (err.code === 'EBADCSRFTOKEN') {
+        req.flash('error_msg', 'A sua sessão expirou ou o formulário é inválido. Tente novamente.');
+        return res.redirect('back');
+    }
+    next(err);
 });
 
 app.use('/geral', geral);
